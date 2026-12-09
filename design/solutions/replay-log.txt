@@ -1,14 +1,9 @@
-[   0 s] opened http://127.0.0.1:8731/
+[   1 s] opened http://127.0.0.1:8731/
 [  29 s] level 0 (Ember Caverns): PASS  exit at step 3354 (27.95 s game time), hurts 0, bag 1855, hearts 3, matches Node true, replay took 28.3 s
-[  61 s] level 1 (Crystal Grotto): PASS  exit at step 3695 (30.79 s game time), hurts 0, bag 2095, hearts 3, matches Node true, replay took 31.1 s
+[  61 s] level 1 (Crystal Grotto): PASS  exit at step 3695 (30.79 s game time), hurts 0, bag 2095, hearts 3, matches Node true, replay took 31.2 s
 [  97 s] level 2 (Fungal Hollow): PASS  exit at step 4099 (34.16 s game time), hurts 0, bag 3195, hearts 3, matches Node true, replay took 34.6 s
 [ 136 s] level 3 (Dwarven Deep): PASS  exit at step 4436 (36.97 s game time), hurts 0, bag 4340, hearts 3, matches Node true, replay took 37.4 s
 [ 171 s] level 4 (Ember Caverns, depth 2): PASS  exit at step 3957 (32.98 s game time), hurts 0, bag 2110, hearts 3, matches Node true, replay took 33.3 s
-[ 200 s] level 0 (Ember Caverns): PASS  exit at step 3354 (27.95 s game time), hurts 0, bag 1855, hearts 3, matches Node true, replay took 28.2 s
-[ 233 s] level 1 (Crystal Grotto): PASS  exit at step 3695 (30.79 s game time), hurts 0, bag 2095, hearts 3, matches Node true, replay took 31.2 s
-[ 269 s] level 2 (Fungal Hollow): PASS  exit at step 4099 (34.16 s game time), hurts 0, bag 3195, hearts 3, matches Node true, replay took 34.6 s
-[ 308 s] level 3 (Dwarven Deep): PASS  exit at step 4436 (36.97 s game time), hurts 0, bag 4340, hearts 3, matches Node true, replay took 37.5 s
-[ 343 s] level 4 (Ember Caverns, depth 2): PASS  exit at step 3957 (32.98 s game time), hurts 0, bag 2110, hearts 3, matches Node true, replay took 33.4 s
-[ 377 s] die at the end → OUCH! → retry: PASS  died at x 7827 of 8663 (step 3782, hurts 3: lava, lava, lava), Report a bug shown true; retry: cave 1 intro, hearts 3, bag 0, hoard 27190 (was 27190)
-[ 377 s] no console errors
-[ 377 s] 11/11 passed
+[ 205 s] die at the end → OUCH! → retry: PASS  died at x 7827 of 8663 (step 3782, hurts 3: lava, lava, lava), Report a bug shown true; retry: cave 1 intro, hearts 3, bag 0, hoard 13595 (was 13595)
+[ 205 s] no console errors
+[ 205 s] 6/6 passed
