@@ -12,3 +12,9 @@
 # OS / editor clutter
 .DS_Store
 Thumbs.db
+
+# gamegen working folders and generator histories
+.gamegen/
+.playwright/
+assets/anim8gen/
+.*-history.jsonl

@@ -1,0 +1,60 @@
+# Hoard Hopper
+
+## Requests
+
+1. The original request (quoted in the README's "How it was made"):
+
+   > Can you test each skill. Make a dragon with a transparent background, a dragon flying, and a dragon roaring sound, and a pixel dragon that hops through platforms in a continuously scrolling cave. He can gather treasure on some platfoms and there's probably lava and spikes and at the end of each level he stashes what he gathered to build a pile of gold. He can lay in it for as long as he likes before startig the next level. The pile of gold/treasure should get impressive over time. The level should have music and there should be at least 3-4 caves. Make the graphics and sound and whatnot and let me know when it's playable. Serve the page locally but keep in mind we'll probably serve it via GitHub pages or something. Assume it's fine to use $20 of budget across the keys. Report when I try it.
+
+2. (follow-up, quoted in the README) make sure every cave was fully playable: harder as you go, with better treasure, but never too frustrating.
+
+3. (2026-12-09)
+
+   > /gamegen:gamegen --finish /workspaces/gg-test5/hoardhopper --in-place --leeway little --share-design --mockups 0 --art-sheet --walkthrough --trailer --feedback --publish
+
+   Plan approval: "yes"
+
+From: zeveck/hoardhopper (local clone /workspaces/gg-test5/hoardhopper), finish in place on branch gamegen-finish, leeway little
+
+## Settings
+
+- Platform: both
+- Target: web
+- 3D: no
+- Scope: small (four caves, one loop)
+- Budget: $20 (none planned)
+- Rounds: 2
+- Share design: page, mockups 0
+- Plans page: yes (GAMEGEN_PLANS=synapticnoise.com/plans)
+- Art sheet: yes
+- Walkthrough: yes
+- Trailer: yes (ffmpeg 5.1.9 ok)
+- Feedback: on (already in the game: title and OUCH! screens, Ctrl+Shift+F)
+- Publish: yes, at the end; address https://hoardhopper.synapticnoise.com (repo zeveck/hoardhopper, public; Pages from gamegen-style workflow)
+- Gallery: zeveck/synapticnoise
+- Making-of: on
+- Credit: Rich Conlan (GAMEGEN_CREDIT)
+- ElevenLabs tier: creator
+
+## Available
+
+- Keys: openai, gemini, elevenlabs ok
+- Tools: node, python3 + Pillow, playwright-cli, ffmpeg
+
+## Phases
+
+- [x] Preflight
+- [x] Survey + plan approved
+- [x] Records: STATUS, BRIEF, GAME_DESIGN, ORIGINAL, ASSETS written; .gitignore and .gitattributes brought up to date
+- [ ] 3 Design review
+- [ ] Share design + plans card
+- [ ] 4 Assets (none planned)
+- [ ] 5 Build (test hook + bot + recorded solutions; clearly-broken fixes)
+- [ ] 6 Play-test
+- [ ] 7 Final review
+- [ ] 8 Polish
+- [ ] Art sheet
+- [ ] Walkthrough
+- [ ] Trailer
+- [ ] 9 Wrap-up (README making-of, social card/preview check, pages.yml to the current two-job template)
+- [ ] Publish
