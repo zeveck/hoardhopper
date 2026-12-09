@@ -1,0 +1,585 @@
+{
+ "level": 3,
+ "cave": "Dwarven Deep",
+ "depth": 1,
+ "stepSeconds": 0.008333333333333333,
+ "note": "Key events by fixed step, from window.__game.goToLevel(n) (play at levelTime 0). Apply the events tagged s when state().step === s.",
+ "exitStep": 4436,
+ "seconds": 36.97,
+ "hurts": 0,
+ "bagValue": 4340,
+ "endX": 11453.765844391892,
+ "solvedIn": 42.3,
+ "events": [
+  {
+   "step": 0,
+   "type": "down",
+   "key": "ArrowRight"
+  },
+  {
+   "step": 180,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 186,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 228,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 234,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 288,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 294,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 300,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 306,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 414,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 420,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 474,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 480,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 486,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 492,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 540,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 546,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 552,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 558,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 780,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 798,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 828,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 834,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 900,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 906,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 972,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 978,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1056,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1068,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1146,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1152,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1326,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1332,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1380,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1386,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1422,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1434,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1494,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1500,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1512,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1518,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1656,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1668,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1692,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1698,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1722,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1728,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1734,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1740,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1866,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1878,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1884,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1890,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2016,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2022,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2070,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2076,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2130,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2136,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2340,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2346,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2442,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2448,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2502,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2508,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2568,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2574,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2682,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2688,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2694,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2700,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2748,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2754,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2832,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2856,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2934,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2946,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2994,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3000,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3138,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3156,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3222,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3228,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3246,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3252,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3300,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3306,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3354,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3360,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3474,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3480,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3600,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3606,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3702,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3708,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3762,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3768,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3774,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3780,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3828,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3834,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3888,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3894,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3990,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3996,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 4098,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 4104,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 4188,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 4194,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 4224,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 4230,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 4344,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 4350,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 4436,
+   "type": "up",
+   "key": "ArrowRight"
+  }
+ ]
+}

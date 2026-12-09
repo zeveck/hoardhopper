@@ -1,0 +1,555 @@
+{
+ "level": 2,
+ "cave": "Fungal Hollow",
+ "depth": 1,
+ "stepSeconds": 0.008333333333333333,
+ "note": "Key events by fixed step, from window.__game.goToLevel(n) (play at levelTime 0). Apply the events tagged s when state().step === s.",
+ "exitStep": 4099,
+ "seconds": 34.16,
+ "hurts": 0,
+ "bagValue": 3195,
+ "endX": 10530.673450257163,
+ "solvedIn": 42.1,
+ "events": [
+  {
+   "step": 0,
+   "type": "down",
+   "key": "ArrowRight"
+  },
+  {
+   "step": 186,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 198,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 276,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 282,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 318,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 324,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 384,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 390,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 498,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 504,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 546,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 552,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 666,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 672,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 732,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 738,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 804,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 810,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 816,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 828,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 876,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 882,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 888,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 906,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1062,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1068,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1074,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1080,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1098,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1104,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1164,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1176,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1242,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1248,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1368,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1374,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1398,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1404,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1470,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1476,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1542,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1548,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1596,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1602,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1668,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1674,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1728,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1734,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1788,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1794,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 1902,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 1914,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2034,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2040,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2106,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2112,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2154,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2160,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2274,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2280,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2352,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2358,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2424,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2436,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2502,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2508,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2544,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2550,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2610,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2616,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2700,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2706,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2748,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2754,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2814,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2838,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2886,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2898,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2982,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 2988,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 2994,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3000,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3054,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3066,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3144,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3150,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3156,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3162,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3276,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3282,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3366,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3372,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3510,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3516,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3558,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3564,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3678,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3684,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3828,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3852,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3984,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 3990,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 3996,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 4002,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 4038,
+   "type": "down",
+   "key": "Space"
+  },
+  {
+   "step": 4044,
+   "type": "up",
+   "key": "Space"
+  },
+  {
+   "step": 4099,
+   "type": "up",
+   "key": "ArrowRight"
+  }
+ ]
+}
