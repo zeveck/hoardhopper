@@ -8,6 +8,8 @@ Hop through four scrolling caves, scoop up every coin, gem and crown you can rea
 
 ![Title screen](media/screenshots/title.png)
 
+[![Watch the trailer](media/trailer.jpg)](https://synapticnoise.com/plans/hoard-hopper/trailer/)
+
 ## The caves
 
 | | |

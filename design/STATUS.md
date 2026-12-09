@@ -55,6 +55,6 @@ From: zeveck/hoardhopper (local clone /workspaces/gg-test5/hoardhopper), finish 
 - [ ] 8 Polish
 - [x] Art sheet: https://synapticnoise.com/plans/hoard-hopper/art/ (linked from the plans card and the design page; manifest and build script in .gamegen/art-sheet/, not in git)
 - [ ] Walkthrough
-- [ ] Trailer
+- [x] Trailer: media/trailer.mp4, page: https://synapticnoise.com/plans/hoard-hopper/trailer/ (46.7 s, 1920x1080, real play with the game's own sound and music; on https://synapticnoise.com/trailers/ too)
 - [ ] 9 Wrap-up (README making-of, social card/preview check, pages.yml to the current two-job template)
 - [ ] Publish
