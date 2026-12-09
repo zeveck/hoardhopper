@@ -409,7 +409,7 @@ const stats = { hurts: [] };
 
 function startLevel(n) {
   level = genLevel(n); player = newPlayer(); camX = 0; bag = []; bagValue = 0; levelTime = 0; particles = []; popups = [];
-  stats.hurts = [];
+  stats.hurts = []; stepCount = 0;
   scene = 'intro'; sceneT = 0; playMusic(level.cave.music);
 }
 
@@ -723,6 +723,29 @@ function drawFail() {
   if (sceneT > 0.8) { ctx.globalAlpha = 0.6 + 0.4 * Math.sin(sceneT * 4); text('SPACE / tap to try again', W / 2, 340, 14, '#fff0c0'); ctx.globalAlpha = 1; }
 }
 
+// One fixed 1/120 s step of a cave scene: the game's loop and the solver in design/solutions both use it.
+// Returns false when the dragon has just gone into the lair.
+let stepCount = 0;                         // fixed steps since the cave started (the test hook's clock)
+function fixedStep(step) {
+  stepCount++;
+  if (scene === 'intro') { levelTime += step; if (sceneT > 1.6) scene = 'play'; }
+  else if (scene === 'play') updateLevel(step);
+  else { // run into the lair
+    levelTime += step; player.x += 260 * step; player.anim += step * 10; player.vy = 0;
+    if (sceneT > 1.3) { enterLair(); return false; }
+  }
+  updateParticles(step);
+  return true;
+}
+let stepPaused = false, stepStop = null;   // test hook: hold the fixed-step loop at an exact step
+const stepHeld = () => stepPaused || (stepStop !== null && stepCount >= stepStop);
+const frameLog = [];                       // test hook: what each drawn frame showed, one entry per change
+function logFrame(name) {
+  const lastF = frameLog[frameLog.length - 1];
+  if (lastF && lastF[0] === name) lastF[1]++;
+  else { frameLog.push([name, 1]); if (frameLog.length > 200) frameLog.shift(); }
+}
+
 let last = performance.now(), acc = 0;
 function frame(now) {
   if (reportOpen()) { last = now; requestAnimationFrame(frame); return; }   // frozen while the bug report form is open
@@ -738,14 +761,9 @@ function frame(now) {
   } else if (scene === 'intro' || scene === 'play' || scene === 'exit') {
     acc += dt; const step = 1 / 120;
     while (acc >= step) {
+      if (stepHeld()) { acc = 0; break; }
       acc -= step;
-      if (scene === 'intro') { levelTime += step; if (sceneT > 1.6) scene = 'play'; }
-      else if (scene === 'play') updateLevel(step);
-      else { // run into the lair
-        levelTime += step; player.x += 260 * step; player.anim += step * 10; player.vy = 0;
-        if (sceneT > 1.3) { enterLair(); break; }
-      }
-      updateParticles(step);
+      if (!fixedStep(step)) break;
     }
     jumpPressed = scene === 'play' ? jumpPressed : false;
     if (scene === 'intro') drawIntro(); else if (scene !== 'lair') { drawLevel(); if (scene === 'exit') { ctx.fillStyle = `rgba(255,220,140,${clamp(sceneT / 1.3, 0, 1)})`; ctx.fillRect(0, 0, W, H); } }
@@ -754,6 +772,7 @@ function frame(now) {
     if (press && sceneT > 0.8) startLevel(level.n);
   }
   if (scene === 'lair') { anyPressed = press; updateLair(dt); anyPressed = false; drawLair(); }
+  logFrame(scene);
   const onTitle = scene === 'title';
   if (cornerLinks[0] && cornerLinks[0].hidden === onTitle) cornerLinks.forEach(a => { if (a !== reportBtn) { a.hidden = !onTitle; if (!onTitle && document.activeElement === a) a.blur(); } });
   if (reportBtn) {
@@ -804,6 +823,49 @@ function reportState() {
   parts.push(`hoard ${save.hoard}`, `next cave ${save.level + 1}`, muted ? 'muted' : 'sound on');
   return parts.join(', ');
 }
+
+// ---------- test hook ----------
+// For the play-test and the solver: read the state, start a cave at an exact moment, run the fixed
+// step loop up to an exact step (so real key presses land between steps), save and restore a moment,
+// and drive the dragon with a bot. Normal play never calls any of it.
+function snapshotGame() {
+  const L = level;
+  return { scene, sceneT, levelTime, step: stepCount, camX, bagValue, bag: bag.slice(), shake,
+    hurts: stats.hurts.map(h => ({ ...h })),
+    player: { ...player, ground: player.ground ? L.platforms.indexOf(player.ground) : -1 },
+    movers: L.platforms.map(p => p.mover ? [p.x, p.y] : null),
+    stalactites: L.stalactites.map(st => ({ ...st })),
+    items: L.items.map(it => [it.got, it.t]) };
+}
+function restoreGame(s) {
+  const L = level;
+  scene = s.scene; sceneT = s.sceneT; levelTime = s.levelTime; stepCount = s.step; camX = s.camX;
+  bagValue = s.bagValue; bag = s.bag.slice(); shake = s.shake; stats.hurts = s.hurts.map(h => ({ ...h }));
+  player = { ...s.player, ground: s.player.ground >= 0 ? L.platforms[s.player.ground] : null };
+  s.movers.forEach((m, i) => { if (m) { L.platforms[i].x = m[0]; L.platforms[i].y = m[1]; } });
+  L.stalactites = s.stalactites.map(st => ({ ...st }));
+  s.items.forEach(([got, t], i) => { L.items[i].got = got; L.items[i].t = t; });
+}
+window.__game = {
+  state: () => ({
+    scene, level: level ? level.n : null, cave: level ? level.cave.name : null, depth: level ? level.loop + 1 : null,
+    levelTime, step: stepCount, paused: stepHeld(),
+    player: { x: player.x, y: player.y, vx: player.vx, vy: player.vy, onGround: player.onGround, hearts: player.hearts },
+    camX, bagValue, hurts: stats.hurts.length, hurtLog: stats.hurts.slice(), endX: level ? level.endX : null,
+    hoard: save.hoard, nextLevel: save.level, lair: lair ? lair.phase : null }),
+  levels: () => CAVES.length,
+  // start level n fresh and go straight to play at levelTime 0, so every run starts the same
+  goToLevel: n => { startLevel(n); scene = 'play'; sceneT = 2; levelTime = 0; stepCount = 0; acc = 0; jumpPressed = anyPressed = false; return n; },
+  startLevel: n => { startLevel(n); return n; },
+  runUntil: n => { stepStop = n; stepPaused = false; },
+  pause: () => { stepPaused = true; },
+  resume: () => { stepPaused = false; stepStop = null; },
+  snapshot: snapshotGame,
+  restore: restoreGame,
+  setBot: fn => { botInput = typeof fn === 'function' ? fn : null; },
+  audioState: () => ({ context: actx ? actx.state : 'none', muted, music: musicName }),
+  frames: () => frameLog.map(f => f.slice()),
+};
 
 loadImages().then(() => { (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { scene = 'title'; sceneT = 0; }); });
 requestAnimationFrame(frame);
