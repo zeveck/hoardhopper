@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hoard Hopper: GitHub preview image (1280x640)</title>
+<!-- Screenshot at exactly 1280x640 to media/github-social.jpg. Made only from the game's own art and font. -->
+<style>
+  @font-face { font-family: 'Press Start 2P'; src: url('../game/fonts/press-start-2p-latin.woff2') format('woff2'); }
+  html, body { margin: 0; padding: 0; background: #0d0806; }
+  .card { position: relative; width: 1280px; height: 640px; overflow: hidden;
+    background: url('../game/assets/bg/lair.jpg') center 38% / 1280px auto no-repeat; image-rendering: pixelated; }
+  .shade { position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 75% at 50% 55%, rgba(0,0,0,0) 30%, rgba(8,4,2,.72) 100%),
+                linear-gradient(to bottom, rgba(10,5,3,.65) 0%, rgba(10,5,3,.15) 38%, rgba(10,5,3,0) 60%); }
+  .name { position: absolute; left: 0; right: 0; top: 92px; text-align: center;
+    font: 64px 'Press Start 2P', monospace; color: #ffd75e; letter-spacing: 2px;
+    text-shadow: 5px 5px 0 #5a2a08, 0 0 24px rgba(0,0,0,.6); }
+  .tag { position: absolute; left: 0; right: 0; top: 186px; text-align: center;
+    font: 20px 'Press Start 2P', monospace; color: #fff1d0; text-shadow: 3px 3px 0 #2a1206; }
+  img { position: absolute; image-rendering: pixelated; }
+  .hoard { left: 330px; top: 352px; width: 620px; }
+  .nap { left: 552px; top: 250px; width: 176px; }
+  .fly { left: 168px; top: 300px; width: 200px; transform: rotate(-6deg); }
+  .item { width: 44px; filter: drop-shadow(0 0 8px rgba(255,200,80,.6)); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="shade"></div>
+  <img class="hoard" src="../game/assets/sprites/hoard5.png" alt="">
+  <img class="nap" src="../game/assets/sprites/dragon/lounge-0.png" alt="">
+  <img class="fly" src="../game/assets/sprites/dragon/fly-1.png" alt="">
+  <img class="item" src="../game/assets/items/crown.png" style="left:1002px; top:300px; width:60px">
+  <img class="item" src="../game/assets/items/coin.png" style="left:968px; top:390px">
+  <img class="item" src="../game/assets/items/ruby.png" style="left:1060px; top:400px">
+  <img class="item" src="../game/assets/items/coin.png" style="left:1020px; top:460px">
+  <img class="item" src="../game/assets/items/emerald.png" style="left:1090px; top:330px; width:40px">
+  <div class="name">HOARD HOPPER</div>
+  <div class="tag">a little dragon with big ambitions</div>
+</div>
+</body>
+</html>
