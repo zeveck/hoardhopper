@@ -106,7 +106,7 @@ try {
     const belowLedges = b => (b.y - c.y) / s >= 440;
     check(l.shown && r.shown && j.shown && l.w === 56 && j.w === 56, `touch buttons shown in the cave, 56 px (${l.w})`);
     if (gutter) check(inLeft(l) && inLeft(r) && inRight(j), `gutter ${side.toFixed(0)} px: ◀ ▶ in the left gutter, ▲ in the right, clear of the canvas`);
-    else check(belowLedges(l) && belowLedges(r) && belowLedges(j) && l.opacity === 0.5, `no gutter (${side.toFixed(0)} px): overlay at opacity ${l.opacity}, tops at logical y ${((l.y - c.y) / s).toFixed(0)}, below every ledge top (440)`);
+    else check(belowLedges(l) && belowLedges(r) && belowLedges(j) && l.opacity === 0.7, `no gutter (${side.toFixed(0)} px): overlay at opacity ${l.opacity}, tops at logical y ${((l.y - c.y) / s).toFixed(0)}, below every ledge top (440)`);
     log(`     buttons: ◀ ${JSON.stringify(l)} ▶ ${JSON.stringify(r)} ▲ ${JSON.stringify(j)} canvas ${JSON.stringify(c)}`);
   }
   await waitScene('play', 5000);

@@ -90,7 +90,7 @@ Level n (0-based) is cave `n % 4` at loop `floor(n / 4)`; the HUD shows "(Depth 
 ## Screens
 
 - **Loading:** "Loading the caves... N%".
-- **Title:** the lair backdrop, the saved pile if any, the big flying dragon, "HOARD HOPPER", the tagline, "Press SPACE / tap to start" (or "continue"), two lines of controls and goal, the hoard total and next cave with "(Shift+R resets)", "M: mute"; HTML links: synapticnoise.com (bottom left), GitHub (bottom right), Report a bug (top right).
+- **Title:** the lair backdrop, the saved pile if any, the big flying dragon, "HOARD HOPPER", the tagline, "Press SPACE / tap to start" (or "continue"), two lines of controls and goal, the hoard total and next cave (with "(Depth N)" past the first round; "(Shift+R resets)" on keyboards before that), "M: mute" on a dark pill; on small screens every canvas text is at least 12 CSS px, and the "Grab treasure..." line is left out so the rest fits; HTML links: synapticnoise.com (bottom left), GitHub (bottom right), Report a bug (top right).
 - **Cave intro (1.6 s):** "Cave N" and the cave's name over the level, fading out; the cave runs (hazards move) but the dragon waits.
 - **Play HUD:** three pixel hearts (top left), cave name and depth with a progress bar (top centre), coin icon and bag value (top right), "M: mute" (bottom right).
 - **Exit:** the dragon runs right as the screen fades to gold (1.3 s).
@@ -205,7 +205,7 @@ Everything new is optional; the game as it is stays whole. Drop first, in order:
 **Phone fixes (the "clearly broken" list)**
 - **Mute tap:** the mute zone is checked before a tap counts as "start/advance", and returns early.
 - **Mute on touch:** a small speaker icon button (at least 44 CSS px) in the top-right, below the treasure counter, on touch devices; the "M: mute" label shows only for keyboards.
-- **Touch buttons:** shown only in the cave scene (not title, lair, OUCH!). Layout rule: if the letterbox gutter beside the canvas is at least 64 CSS px, ◀ ▶ sit in the left gutter and ▲ in the right gutter (56 px buttons); otherwise they overlay at about 50% opacity, 56 px, inside the lava band (below logical y 492), clear of the play area. Checked at 844x390, 852x393 and 667x375.
+- **Touch buttons:** shown only in the cave scene (not title, lair, OUCH!). Layout rule: if the letterbox gutter beside the canvas is at least 64 CSS px, ◀ ▶ sit in the left gutter and ▲ in the right gutter (56 px buttons); otherwise they overlay at about 70% opacity, 56 px, inside the lava band (below logical y 492), clear of the play area. Checked at 844x390, 852x393 and 667x375.
 - **Text:** a minimum of 12 logical px everywhere (desktop too); the title hint and lair footer lines are split onto two lines so they fit 960 px; on touch the wording says "Hold ◀ ▶ to move, ▲ to jump, ▲ again in the air to flap" and "Tap to start/continue".
 - **Portrait phones:** a "Turn your phone sideways" overlay on touch devices in portrait; the game is frozen while it shows.
 - **Backgrounded tab/app:** music and sound suspend while hidden and resume when visible (unless muted); held keys and touch buttons are cleared on blur and hide, so the dragon never runs on by itself.

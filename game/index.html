@@ -41,12 +41,12 @@
   body { display: flex; align-items: center; justify-content: center; font-family: "Press Start 2P", monospace; touch-action: none; user-select: none; -webkit-user-select: none; }
   canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; background: #000; }
   /* On-screen buttons: touch devices, in the caves only. game.js places them: in the gutters beside the canvas
-     when there's room, otherwise half see-through over the lava at the bottom corners. */
+     when there's room, otherwise a little see-through over the lava at the bottom corners. */
   #touch { display: none; }
   #touch button { position: fixed; width: 56px; height: 56px; padding: 0; border-radius: 50%; border: 3px solid rgba(246,213,138,.6);
     background: rgba(40,20,10,.45); color: var(--fg); display: flex; align-items: center; justify-content: center; touch-action: none; }
   #touch svg { width: 22px; height: 22px; fill: currentColor; }
-  body:not(.gutter) #touch button { opacity: .5; }
+  body:not(.gutter) #touch button { opacity: .7; }
   body.touch.cave #touch { display: block; }
   /* Mute on touch devices: a speaker under the treasure counter (keyboards use M). */
   #mute-btn { display: none; position: fixed; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(20,10,5,.35);
@@ -78,6 +78,9 @@
   /* The bug report form, in the game's colours. It must stay selectable so phones can type into it. */
   gh-feedback { -webkit-user-select: text; user-select: text; touch-action: auto;
     --gh-feedback-bg: #24130d; --gh-feedback-text: #f6e2b0; --gh-feedback-border: #6b4426; --gh-feedback-input-bg: #160b07; }
+  /* A short screen (a phone held sideways): a tighter form, so "Continue on GitHub" shows without scrolling.
+     The rest of the tightening is inside the form's shadow root (the script after gh-feedback.js). */
+  @media (max-height: 500px) { gh-feedback::part(popup) { padding: 10px 14px; max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px); } }
 </style>
 </head>
 <body>
@@ -112,6 +115,33 @@
   }, true);
 </script>
 <script type="module" src="vendor/gh-feedback.js"></script>
+<script type="module">
+  // The bug form on a short screen: smaller gaps, a shorter description box and thumbnail, and the
+  // "Continue on GitHub" button kept in view if it still has to scroll. Added to the form's own styles.
+  customElements.whenDefined('gh-feedback').then(() => {
+    const root = document.getElementById('report')?.shadowRoot;
+    if (!root || !('adoptedStyleSheets' in root)) return;
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(`@media (max-height: 500px) {
+      .popup:not(.centered) { width: min(520px, calc(100vw - 32px)); }
+      .popup.centered { width: min(520px, calc(100vw - 32px)); }
+      .header { margin-bottom: 6px; }
+      .header h2 { font-size: 15px; }
+      .type-selector, .severity-selector { margin-bottom: 8px; }
+      .type-pill, .severity-pill { padding: 4px 10px; }
+      .field { margin-bottom: 6px; }
+      .field label { margin-bottom: 2px; }
+      .field input { padding: 6px 10px; }
+      .field textarea { padding: 6px 10px; height: 52px; min-height: 40px; }
+      .char-count { display: none; }
+      .shot { margin-bottom: 6px; }
+      .shot img { max-height: 30px; }
+      .submit-btn { position: sticky; bottom: 0; padding: 8px; box-shadow: 0 6px 0 var(--_bg); }
+      .link-hint { margin-top: 4px; font-size: 11px; }
+    }`);
+    root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+  });
+</script>
 <script src="game.js"></script>
 <script>
   // Offline play. Skipped on localhost so local edits aren't hidden behind a cache (add ?sw to test it there).

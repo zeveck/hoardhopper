@@ -188,7 +188,12 @@ function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const overlap = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+// The smallest text size in logical px: at least 12 CSS px on screen, however small the canvas is shown
+// (fit() sets it). When it's above 12, a few screens lay out for the bigger letters (see bigText()).
+let textMin = 12;
+const bigText = () => textMin > 12.5;
 function text(str, x, y, size = 16, color = '#f6d58a', align = 'center', shadow = true) {
+  size = Math.max(size, textMin);
   ctx.font = `${size}px "Press Start 2P", monospace`; ctx.textAlign = align; ctx.textBaseline = 'middle';
   if (shadow) { ctx.fillStyle = 'rgba(0,0,0,.75)'; ctx.fillText(str, x + Math.max(2, size / 8), y + Math.max(2, size / 8)); }
   ctx.fillStyle = color; ctx.fillText(str, x, y);
@@ -196,6 +201,7 @@ function text(str, x, y, size = 16, color = '#f6d58a', align = 'center', shadow 
 // Text with the touch buttons' arrows in it (the font has no arrow glyphs, so they're drawn): ◀ ▶ ▲.
 const ICONS = { '\u25c0': [[0.85, 0.1], [0.85, 0.9], [0.15, 0.5]], '\u25b6': [[0.15, 0.1], [0.15, 0.9], [0.85, 0.5]], '\u25b2': [[0.1, 0.85], [0.9, 0.85], [0.5, 0.15]] };
 function textIcons(str, x, y, size = 12, color = '#f6d58a') {
+  size = Math.max(size, textMin);
   ctx.font = `${size}px "Press Start 2P", monospace`;
   const parts = str.split(/([\u25c0\u25b6\u25b2])/).filter(Boolean);
   const width = parts.reduce((w, p) => w + (ICONS[p] ? size : ctx.measureText(p).width), 0);
@@ -620,7 +626,15 @@ function drawHUD() {
   drawMute();
 }
 // keyboards only: on touch devices the speaker button (index.html) mutes
-function drawMute() { if (!isTouch) text(muted ? 'M: sound off' : 'M: mute', W - 10, H - 12, 12, 'rgba(246,213,138,.55)', 'right'); }
+// (on a dark pill, so it reads over the lava)
+function drawMute() {
+  if (isTouch) return;
+  const str = muted ? 'M: sound off' : 'M: mute', size = Math.max(12, textMin);
+  ctx.font = `${size}px "Press Start 2P", monospace`;
+  const w = ctx.measureText(str).width;
+  ctx.fillStyle = 'rgba(10,5,2,.55)'; ctx.beginPath(); ctx.roundRect(W - 16 - w, H - 12 - size / 2 - 5, w + 12, size + 10, 6); ctx.fill();
+  text(str, W - 10, H - 12, 12, 'rgba(246,213,138,.9)', 'right');
+}
 function drawHeart(x, y, full) {
   const px = [[0,1,1,0,1,1,0],[1,1,1,1,1,1,1],[1,1,1,1,1,1,1],[0,1,1,1,1,1,0],[0,0,1,1,1,0,0],[0,0,0,1,0,0,0]];
   for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) if (px[r][c]) { ctx.fillStyle = full ? (r === 1 && c === 1 ? '#ffb0b0' : '#e8203a') : 'rgba(80,30,30,.8)'; ctx.fillRect(x + c * 4 - 14, y + r * 4 - 12, 4, 4); }
@@ -727,13 +741,14 @@ function drawLair() {
   if (level) text(`+${fmt(Lr.levelGain)} from ${level.cave.name}`, W - 20, 44, 12, '#f6d58a', 'right');
   if (Lr.banner > 0) { ctx.globalAlpha = clamp(Lr.banner, 0, 1); text('YOUR HOARD GROWS!', W / 2, 120, 22, '#fff3b0'); text(HOARD_STAGES[st].name, W / 2, 156, 14, '#ffcf6a'); ctx.globalAlpha = 1; }
   // a dark band under the footer, so it reads over the pile at every stage
-  const fg = ctx.createLinearGradient(0, 472, 0, H); fg.addColorStop(0, 'rgba(10,5,2,0)'); fg.addColorStop(0.2, 'rgba(10,5,2,.72)'); fg.addColorStop(1, 'rgba(10,5,2,.78)');
-  ctx.fillStyle = fg; ctx.fillRect(0, 472, W, H - 472);
+  const big = bigText(), fy = big ? 462 : 468;
+  const fg = ctx.createLinearGradient(0, fy, 0, H); fg.addColorStop(0, 'rgba(10,5,2,0)'); fg.addColorStop(0.2, 'rgba(10,5,2,.86)'); fg.addColorStop(1, 'rgba(10,5,2,.9)');
+  ctx.fillStyle = fg; ctx.fillRect(0, fy, W, H - fy);
   if (Lr.phase === 'rest') {
     const next = CAVES[save.level % 4], depth = Math.floor(save.level / 4);
     ctx.globalAlpha = 0.8 + 0.2 * Math.sin(sceneT * 3);
-    text('Rest as long as you like.', W / 2, 496, 12, '#fff0c0');
-    text(`${isTouch ? 'Tap' : 'Press SPACE / tap'} to venture into ${next.name}${depth ? ' (Depth ' + (depth + 1) + ')' : ''}`, W / 2, 516, 12, '#fff0c0');
+    text('Rest as long as you like.', W / 2, big ? 489 : 496, 12, '#fff0c0');
+    text(`${isTouch ? 'Tap' : big ? 'SPACE / tap' : 'Press SPACE / tap'} to venture into ${next.name}${depth ? ' (Depth ' + (depth + 1) + ')' : ''}`, W / 2, big ? 515 : 516, 12, '#fff0c0');
     ctx.globalAlpha = 1;
   } else text(isTouch ? 'Tap to skip' : 'SPACE / tap to skip', W / 2, 516, 12, 'rgba(255,240,192,.6)');
   drawMute();
@@ -746,21 +761,25 @@ function drawTitle() {
   ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(0, 0, W, H);
   const pg = pileGeom(Math.max(save.hoard, 1)); if (pg && pg.im && save.hoard > 0) { ctx.globalAlpha = .9; ctx.drawImage(pg.im, pg.x, pg.y, pg.w, pg.h); ctx.globalAlpha = 1; }
   // over any pile, a dark band keeps the prompt and the words below readable
-  if (save.hoard > 0) { const g = ctx.createLinearGradient(0, 376, 0, H); g.addColorStop(0, 'rgba(10,5,2,0)'); g.addColorStop(0.12, 'rgba(10,5,2,.72)'); g.addColorStop(1, 'rgba(10,5,2,.78)'); ctx.fillStyle = g; ctx.fillRect(0, 376, W, H - 376); }
+  const big = bigText(), by = big ? 364 : 376;
+  if (save.hoard > 0) { const g = ctx.createLinearGradient(0, by, 0, H); g.addColorStop(0, 'rgba(10,5,2,0)'); g.addColorStop(0.12, 'rgba(10,5,2,.86)'); g.addColorStop(1, 'rgba(10,5,2,.9)'); ctx.fillStyle = g; ctx.fillRect(0, by, W, H - by); }
   const bob = Math.sin(sceneT * 2.2) * 14;
   drawDragon('fly' + (Math.floor(sceneT * 9) % 4), W / 2, 300 + bob, 1, 1.4);
   text('HOARD HOPPER', W / 2, 90, 40, '#ffd34d');
   text('a little dragon with big ambitions', W / 2, 135, 12, '#f6d58a');
   ctx.globalAlpha = save.hoard > 0 ? 0.8 + 0.2 * Math.sin(sceneT * 3.5) : 0.55 + 0.45 * Math.sin(sceneT * 3.5);
-  text(`${isTouch ? 'Tap' : 'Press SPACE / tap'} to ${save.level > 0 ? 'continue' : 'start'}`, W / 2, 410, 14, '#fff0c0');
+  // with bigger letters (a small screen) the rows spread out and the "Grab treasure" line goes: it wouldn't fit.
+  // The bottom row ends above the corner links; past the first round of caves it drops the Shift+R hint to stay clear of them.
+  const [y0, y1, y2, y3] = big ? [398, 428, 454, 480] : [406, 434, 454, 500];
+  text(`${isTouch ? 'Tap' : 'Press SPACE / tap'} to ${save.level > 0 ? 'continue' : 'start'}`, W / 2, y0, 14, '#fff0c0');
   ctx.globalAlpha = 1;
-  if (isTouch) { textIcons('Hold \u25c0 \u25b6 to move', W / 2, 440, 12, '#e8d3a0'); textIcons('\u25b2 to jump, \u25b2 again in the air to flap', W / 2, 460, 12, '#e8d3a0'); }
-  else { text('Arrows / WASD to move', W / 2, 440, 12, '#e8d3a0'); text('SPACE / W / Up to jump, again in the air to flap', W / 2, 460, 12, '#e8d3a0'); }
-  text('Grab treasure, dodge spikes, lava and falling rock. Don\'t fall behind!', W / 2, 482, 12, '#e8d3a0');
-  const now = performance.now();
-  if (now < resetAsk) text('Press Shift+R again to reset your hoard', W / 2, 508, 12, '#ff9a7a');
-  else if (now < resetDone) text('Your hoard is reset.', W / 2, 508, 12, '#ff9a7a');
-  else if (save.hoard > 0) text(`Hoard: ${fmt(save.hoard)} gold   Next: ${CAVES[save.level % 4].name}${isTouch ? '' : '   (Shift+R resets)'}`, W / 2, 508, 12, '#c9b98a');
+  if (isTouch) { textIcons('Hold \u25c0 \u25b6 to move', W / 2, y1, 12, '#e8d3a0'); textIcons('\u25b2 to jump, \u25b2 again in the air to flap', W / 2, y2, 12, '#e8d3a0'); }
+  else { text('Arrows / WASD to move', W / 2, y1, 12, '#e8d3a0'); text('SPACE / W / Up to jump, again in the air to flap', W / 2, y2, 12, '#e8d3a0'); }
+  if (!big) text('Grab treasure, dodge spikes, lava and falling rock. Don\'t fall behind!', W / 2, 476, 12, '#e8d3a0');
+  const now = performance.now(), depth = Math.floor(save.level / 4);
+  if (now < resetAsk) text('Press Shift+R again to reset your hoard', W / 2, y3, 12, '#ff9a7a');
+  else if (now < resetDone) text('Your hoard is reset.', W / 2, y3, 12, '#ff9a7a');
+  else if (save.hoard > 0) text(`Hoard: ${fmt(save.hoard)} gold   Next: ${CAVES[save.level % 4].name}${depth ? ' (Depth ' + (depth + 1) + ')' : ''}${isTouch || big || depth ? '' : '   (Shift+R resets)'}`, W / 2, y3, 12, '#c9b98a');
   drawMute();
 }
 function drawIntro() {
@@ -853,6 +872,7 @@ function fit() {
   const s = Math.min(innerWidth / W, innerHeight / H);
   const cw = Math.floor(W * s), ch = Math.floor(H * s);
   canvas.style.width = cw + 'px'; canvas.style.height = ch + 'px';
+  textMin = Math.max(12, 12 * W / Math.max(1, cw));
   // Keep the GitHub link clear of the "M: mute" label (keyboards only) when the canvas reaches the bottom edge.
   // The on-screen buttons only show in the caves, so they never meet the title's links.
   const gap = (innerHeight - ch) / 2, side = (innerWidth - cw) / 2;
@@ -860,7 +880,7 @@ function fit() {
   lift(cornerLinks[0], 10);
   lift(cornerLinks[1], isTouch || gap >= 30 * s ? 10 : gap + 30 * s + 2);
   // Touch buttons: in the gutters beside the canvas when they're wide enough clear of a notch, otherwise
-  // over the lava at the bottom corners, half see-through, below every ledge top (logical y 440).
+  // over the lava at the bottom corners, a little see-through, below every ledge top (logical y 440).
   // The notch and home-bar insets (env(safe-area-inset-*), read through #safe-probe) are kept clear.
   const B = 56, pad = 14, bottom = gap + ch;
   const ps = probe ? getComputedStyle(probe) : null, inset = v => Math.max(0, parseFloat(v) || 0);
