@@ -36,12 +36,28 @@
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); overflow: hidden; }
   body { display: flex; align-items: center; justify-content: center; font-family: "Press Start 2P", monospace; touch-action: none; user-select: none; -webkit-user-select: none; }
   canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; background: #000; }
-  #touch { position: fixed; inset: auto 0 0 0; display: none; justify-content: space-between; padding: 0 16px 16px; pointer-events: none; }
-  #touch .grp { display: flex; gap: 14px; }
-  #touch button { pointer-events: auto; width: 72px; height: 72px; border-radius: 50%; border: 3px solid rgba(246,213,138,.6); background: rgba(40,20,10,.45); color: var(--fg); font: 18px "Press Start 2P", monospace; }
-  #touch button.big { width: 88px; height: 88px; }
-  body.touch #touch { display: flex; }
-  /* Title-screen links. game.js shows them only on the title and lifts them clear of the mute label and touch buttons. */
+  /* On-screen buttons: touch devices, in the caves only. game.js places them: in the gutters beside the canvas
+     when there's room, otherwise half see-through over the lava at the bottom corners. */
+  #touch { display: none; }
+  #touch button { position: fixed; width: 56px; height: 56px; padding: 0; border-radius: 50%; border: 3px solid rgba(246,213,138,.6);
+    background: rgba(40,20,10,.45); color: var(--fg); display: flex; align-items: center; justify-content: center; touch-action: none; }
+  #touch svg { width: 22px; height: 22px; fill: currentColor; }
+  body:not(.gutter) #touch button { opacity: .5; }
+  body.touch.cave #touch { display: block; }
+  /* Mute on touch devices: a speaker under the treasure counter (keyboards use M). */
+  #mute-btn { display: none; position: fixed; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(20,10,5,.35);
+    color: rgba(246,213,138,.8); align-items: center; justify-content: center; touch-action: none; }
+  #mute-btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  #mute-btn svg .body { fill: currentColor; }
+  #mute-btn .off, #mute-btn.muted .on { display: none; }
+  #mute-btn.muted .off { display: inline; }
+  body.touch #mute-btn { display: flex; }
+  /* A phone held upright: the game waits under this. */
+  #turn { display: none; position: fixed; inset: 0; z-index: 5; background: var(--bg); flex-direction: column; align-items: center; justify-content: center;
+    gap: 24px; padding: 24px; text-align: center; text-wrap: balance; font: 16px/1.6 "Press Start 2P", monospace; color: var(--fg); }
+  #turn svg { width: 72px; height: 72px; fill: none; stroke: currentColor; stroke-width: 3; }
+  body.portrait #turn { display: flex; }
+  /* Title-screen links. game.js shows them only on the title and lifts them clear of the "M: mute" label. */
   .corner { position: fixed; bottom: calc(env(safe-area-inset-bottom) + var(--lift, 10px)); padding: 6px 4px; font: 11px/1 "Press Start 2P", monospace;
     color: #e8d3a0; text-decoration: none; text-shadow: 2px 2px 0 rgba(0,0,0,.75); opacity: .7; touch-action: manipulation; }
   .corner:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
@@ -62,9 +78,12 @@
 <body>
 <canvas id="game" width="960" height="540"></canvas>
 <div id="touch">
-  <div class="grp"><button data-k="left">&#9664;</button><button data-k="right">&#9654;</button></div>
-  <div class="grp"><button data-k="jump" class="big">&#9650;</button></div>
+  <button data-k="left" aria-label="Left"><svg viewBox="0 0 10 10"><path d="M8.5 1v8L1.5 5z"/></svg></button>
+  <button data-k="right" aria-label="Right"><svg viewBox="0 0 10 10"><path d="M1.5 1v8l7-4z"/></svg></button>
+  <button data-k="jump" aria-label="Jump, again in the air to flap"><svg viewBox="0 0 10 10"><path d="M1 8.5h8L5 1.5z"/></svg></button>
 </div>
+<button id="mute-btn" type="button" aria-label="Mute"><svg viewBox="0 0 24 24"><path class="body" d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="off" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+<div id="turn" role="alert"><svg viewBox="0 0 72 72"><rect x="12" y="12" width="26" height="46" rx="4"/><path d="M47 16a22 22 0 0 1 14 24M61 40l-7-3M61 40l3-7"/></svg><div>Turn your phone sideways</div></div>
 <a id="site-link" class="corner" href="https://synapticnoise.com/" hidden>synapticnoise.com</a>
 <a id="gh-link" class="corner" href="https://github.com/zeveck/hoardhopper" target="_blank" rel="noopener" title="Hoard Hopper on GitHub: how it was made" aria-label="Hoard Hopper on GitHub: how it was made" hidden>GitHub</a>
 <button id="report-link" class="corner" type="button" title="Report a bug (Ctrl+Shift+F)" hidden>Report a bug</button>

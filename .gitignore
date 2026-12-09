@@ -18,3 +18,6 @@ Thumbs.db
 .playwright/
 assets/anim8gen/
 .*-history.jsonl
+
+# play-test screenshots (bulk); curated ones are added with git add -f
+design/screenshots/
