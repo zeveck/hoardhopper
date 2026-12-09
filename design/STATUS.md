@@ -54,7 +54,7 @@ From: zeveck/hoardhopper (local clone /workspaces/gg-test5/hoardhopper), finish 
 - [ ] 7 Final review
 - [ ] 8 Polish
 - [x] Art sheet: https://synapticnoise.com/plans/hoard-hopper/art/ (linked from the plans card and the design page; manifest and build script in .gamegen/art-sheet/, not in git)
-- [ ] Walkthrough
+- [x] Walkthrough: https://synapticnoise.com/plans/hoard-hopper/walkthrough/ (one run from New Game through the four caves and Ember Caverns Depth 2, a lair visit after each, on the recorded routes by real keys; one OUCH! on purpose in the first try at Ember Caverns; 8 chapters, 33 pictures; linked from the plans card; manifest, run script, log and saves in .gamegen/walkthrough/, not in git)
 - [x] Trailer: media/trailer.mp4, page: https://synapticnoise.com/plans/hoard-hopper/trailer/ (46.7 s, 1920x1080, real play with the game's own sound and music; on https://synapticnoise.com/trailers/ too)
 - [ ] 9 Wrap-up (README making-of, social card/preview check, pages.yml to the current two-job template)
 - [ ] Publish
