@@ -53,7 +53,7 @@ From: zeveck/hoardhopper (local clone /workspaces/gg-test5/hoardhopper), finish 
 - [x] 6 Play-test: `design/solutions/playtest.mjs` at 1280x720 and 844x390, 852x393, 667x375 (touch): every screen, real keys/clicks/touches, OUCH! and Report a bug, hoard stages, portrait, hide; all checks pass, no console errors; offline and update pass on a stamped copy (`sw-check.mjs`); screenshots in design/screenshots/finish/ (3 curated in git)
 - [ ] 7 Final review
 - [ ] 8 Polish
-- [ ] Art sheet
+- [x] Art sheet: https://synapticnoise.com/plans/hoard-hopper/art/ (linked from the plans card and the design page; manifest and build script in .gamegen/art-sheet/, not in git)
 - [ ] Walkthrough
 - [ ] Trailer
 - [ ] 9 Wrap-up (README making-of, social card/preview check, pages.yml to the current two-job template)
