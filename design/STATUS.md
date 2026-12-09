@@ -51,8 +51,8 @@ From: zeveck/hoardhopper (local clone /workspaces/gg-test5/hoardhopper), finish 
 - [ ] 4 Assets (none planned)
 - [x] 5 Build (test hook + bot + recorded solutions; clearly-broken fixes): `window.__game` hook; `design/solutions/solve.mjs` found zero-hurt runs for levels 0-4 with the game's own code, replayed by real keys in Chromium bit-for-bit; the phone and other fixes from the review (mute tap, speaker button, cave-only touch buttons in gutters or over the lava, 12 px text, portrait notice, sleep when hidden, Shift+R confirm, Up/W to start); mechanics and levels unchanged
 - [x] 6 Play-test: `design/solutions/playtest.mjs` at 1280x720 and 844x390, 852x393, 667x375 (touch): every screen, real keys/clicks/touches, OUCH! and Report a bug, hoard stages, portrait, hide; all checks pass, no console errors; offline and update pass on a stamped copy (`sw-check.mjs`); screenshots in design/screenshots/finish/ (3 curated in git)
-- [ ] 7 Final review
-- [ ] 8 Polish
+- [x] 7 Final review: playtester + bug hunter (no must-fix); fixes c21c1f5 (readable title/lair/OUCH! text, safe-area insets, page-wide taps)
+- [x] 8 Polish: fresh polish reviewer (1 must-fix: phone text size); fixes d48440d
 - [x] Art sheet: https://synapticnoise.com/plans/hoard-hopper/art/ (linked from the plans card and the design page; manifest and build script in .gamegen/art-sheet/, not in git)
 - [x] Walkthrough: https://synapticnoise.com/plans/hoard-hopper/walkthrough/ (one run from New Game through the four caves and Ember Caverns Depth 2, a lair visit after each, on the recorded routes by real keys; one OUCH! on purpose in the first try at Ember Caverns; 8 chapters, 33 pictures; linked from the plans card; manifest, run script, log and saves in .gamegen/walkthrough/, not in git)
 - [x] Trailer: media/trailer.mp4, page: https://synapticnoise.com/plans/hoard-hopper/trailer/ (46.7 s, 1920x1080, real play with the game's own sound effects and its main theme, music-cave1, under the whole trailer; recorded with the test hook's __game.setMusic(false); on https://synapticnoise.com/trailers/ too)
