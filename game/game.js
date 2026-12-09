@@ -71,13 +71,14 @@ function loadImages() {
 
 // ---------- audio ----------
 let actx = null, master, musicGain, sfxGain, musicSrc = null, musicName = null, muted = false;
+let hookMusicOff = false;   // test hook only (window.__game.setMusic): the trailer records sound effects without the music
 try { muted = localStorage.getItem('hoard-hopper-muted') === '1'; } catch (e) {}
 function initAudio() {
   if (actx) return;
   try {
     actx = new (window.AudioContext || window.webkitAudioContext)();
     master = actx.createGain(); master.connect(actx.destination);
-    musicGain = actx.createGain(); musicGain.gain.value = 0.45; musicGain.connect(master);
+    musicGain = actx.createGain(); musicGain.gain.value = hookMusicOff ? 0 : 0.45; musicGain.connect(master);
     sfxGain = actx.createGain(); sfxGain.gain.value = 0.8; sfxGain.connect(master);
     try { muted = localStorage.getItem('hoard-hopper-muted') === '1'; } catch (e) {}
     master.gain.value = muted ? 0 : 1;
@@ -975,6 +976,8 @@ window.__game = {
   restore: restoreGame,
   setBot: fn => { botInput = typeof fn === 'function' ? fn : null; },
   audioState: () => ({ context: actx ? actx.state : 'none', muted, music: musicName }),
+  // music level on or off (sound effects untouched); not the mute setting, not saved
+  setMusic: on => { hookMusicOff = !on; if (musicGain) musicGain.gain.value = on ? 0.45 : 0; return !!on; },
   frames: () => frameLog.map(f => f.slice()),
 };
 
