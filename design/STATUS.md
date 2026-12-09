@@ -47,7 +47,7 @@ From: zeveck/hoardhopper (local clone /workspaces/gg-test5/hoardhopper), finish 
 - [x] Survey + plan approved
 - [x] Records: STATUS, BRIEF, GAME_DESIGN, ORIGINAL, ASSETS written; .gitignore and .gitattributes brought up to date
 - [x] 3 Design review: 1 round (player, builder, art and sound), converged; decisions in GAME_DESIGN.md, log in REVIEW_LOG.md
-- [ ] Share design + plans card
+- [x] Share design + plans card: design shared at https://synapticnoise.com/plans/hoard-hopper/ (as a page, no mock pictures); plans card added at https://synapticnoise.com/plans/ (status Published, Play + Design links; the Plan link to the repo's design/ folder is added once design/ is on main, at publish)
 - [ ] 4 Assets (none planned)
 - [ ] 5 Build (test hook + bot + recorded solutions; clearly-broken fixes)
 - [ ] 6 Play-test
