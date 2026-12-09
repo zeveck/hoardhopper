@@ -147,8 +147,10 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyR' && e.shiftKey && scene === 'title' && !e.repeat) askReset();
 });
 addEventListener('keyup', e => { const k = KEYMAP[e.code]; if (k) keys[k] = false; });
-canvas.addEventListener('pointerdown', e => {
-  if (fromReport(e)) return;
+// A tap or click anywhere on the page (the canvas or the gutters beside it) starts, advances or retries.
+// The touch buttons, the speaker, the corner links, the form and the "turn your phone" notice handle their own.
+document.addEventListener('pointerdown', e => {
+  if (fromReport(e) || e.target.closest?.('#touch, #mute-btn, .corner, gh-feedback, #turn')) return;
   initAudio(); if (actx && actx.state === 'suspended') actx.resume();
   // the "M: mute" label (keyboards only) mutes, and that's all the tap does
   const r = canvas.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
@@ -724,12 +726,12 @@ function drawLair() {
   text(HOARD_STAGES[st].name, W - 20, 20, 12, '#ffcf6a', 'right');
   if (level) text(`+${fmt(Lr.levelGain)} from ${level.cave.name}`, W - 20, 44, 12, '#f6d58a', 'right');
   if (Lr.banner > 0) { ctx.globalAlpha = clamp(Lr.banner, 0, 1); text('YOUR HOARD GROWS!', W / 2, 120, 22, '#fff3b0'); text(HOARD_STAGES[st].name, W / 2, 156, 14, '#ffcf6a'); ctx.globalAlpha = 1; }
-  // a soft dark band under the footer, so it reads over a big pile
-  const fg = ctx.createLinearGradient(0, 478, 0, H); fg.addColorStop(0, 'rgba(10,5,2,0)'); fg.addColorStop(0.35, 'rgba(10,5,2,.5)'); fg.addColorStop(1, 'rgba(10,5,2,.6)');
-  ctx.fillStyle = fg; ctx.fillRect(0, 478, W, H - 478);
+  // a dark band under the footer, so it reads over the pile at every stage
+  const fg = ctx.createLinearGradient(0, 472, 0, H); fg.addColorStop(0, 'rgba(10,5,2,0)'); fg.addColorStop(0.2, 'rgba(10,5,2,.72)'); fg.addColorStop(1, 'rgba(10,5,2,.78)');
+  ctx.fillStyle = fg; ctx.fillRect(0, 472, W, H - 472);
   if (Lr.phase === 'rest') {
     const next = CAVES[save.level % 4], depth = Math.floor(save.level / 4);
-    ctx.globalAlpha = 0.6 + 0.4 * Math.sin(sceneT * 3);
+    ctx.globalAlpha = 0.8 + 0.2 * Math.sin(sceneT * 3);
     text('Rest as long as you like.', W / 2, 496, 12, '#fff0c0');
     text(`${isTouch ? 'Tap' : 'Press SPACE / tap'} to venture into ${next.name}${depth ? ' (Depth ' + (depth + 1) + ')' : ''}`, W / 2, 516, 12, '#fff0c0');
     ctx.globalAlpha = 1;
@@ -743,13 +745,13 @@ function drawTitle() {
   if (IMG.lair) ctx.drawImage(IMG.lair, 0, 0, W, H);
   ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(0, 0, W, H);
   const pg = pileGeom(Math.max(save.hoard, 1)); if (pg && pg.im && save.hoard > 0) { ctx.globalAlpha = .9; ctx.drawImage(pg.im, pg.x, pg.y, pg.w, pg.h); ctx.globalAlpha = 1; }
-  // over a big pile, a soft dark band keeps the words below readable
-  if (save.hoard > 0) { const g = ctx.createLinearGradient(0, 380, 0, H); g.addColorStop(0, 'rgba(10,5,2,0)'); g.addColorStop(0.3, 'rgba(10,5,2,.55)'); g.addColorStop(1, 'rgba(10,5,2,.65)'); ctx.fillStyle = g; ctx.fillRect(0, 380, W, H - 380); }
+  // over any pile, a dark band keeps the prompt and the words below readable
+  if (save.hoard > 0) { const g = ctx.createLinearGradient(0, 376, 0, H); g.addColorStop(0, 'rgba(10,5,2,0)'); g.addColorStop(0.12, 'rgba(10,5,2,.72)'); g.addColorStop(1, 'rgba(10,5,2,.78)'); ctx.fillStyle = g; ctx.fillRect(0, 376, W, H - 376); }
   const bob = Math.sin(sceneT * 2.2) * 14;
   drawDragon('fly' + (Math.floor(sceneT * 9) % 4), W / 2, 300 + bob, 1, 1.4);
   text('HOARD HOPPER', W / 2, 90, 40, '#ffd34d');
   text('a little dragon with big ambitions', W / 2, 135, 12, '#f6d58a');
-  ctx.globalAlpha = 0.55 + 0.45 * Math.sin(sceneT * 3.5);
+  ctx.globalAlpha = save.hoard > 0 ? 0.8 + 0.2 * Math.sin(sceneT * 3.5) : 0.55 + 0.45 * Math.sin(sceneT * 3.5);
   text(`${isTouch ? 'Tap' : 'Press SPACE / tap'} to ${save.level > 0 ? 'continue' : 'start'}`, W / 2, 410, 14, '#fff0c0');
   ctx.globalAlpha = 1;
   if (isTouch) { textIcons('Hold \u25c0 \u25b6 to move', W / 2, 440, 12, '#e8d3a0'); textIcons('\u25b2 to jump, \u25b2 again in the air to flap', W / 2, 460, 12, '#e8d3a0'); }
@@ -773,10 +775,13 @@ function drawIntro() {
 function drawFail() {
   drawLevel();
   ctx.fillStyle = 'rgba(30,0,0,.6)'; ctx.fillRect(0, 0, W, H);
+  // a dark band behind the words, so the frozen ledges and spikes don't cross them
+  const g = ctx.createLinearGradient(0, 140, 0, 390); g.addColorStop(0, 'rgba(15,3,2,0)'); g.addColorStop(0.1, 'rgba(15,3,2,.8)'); g.addColorStop(0.9, 'rgba(15,3,2,.8)'); g.addColorStop(1, 'rgba(15,3,2,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 140, W, 250);
   text('OUCH!', W / 2, 200, 36, '#ff8a6a');
   text('The treasure you gathered tumbles into the lava...', W / 2, 250, 12, '#f6d58a');
   text('Your hoard back home is safe.', W / 2, 278, 12, '#f6d58a');
-  if (sceneT > 0.8) { ctx.globalAlpha = 0.6 + 0.4 * Math.sin(sceneT * 4); text(isTouch ? 'Tap to try again' : 'SPACE / tap to try again', W / 2, 340, 14, '#fff0c0'); ctx.globalAlpha = 1; }
+  if (sceneT > 0.8) { ctx.globalAlpha = 0.8 + 0.2 * Math.sin(sceneT * 4); text(isTouch ? 'Tap to try again' : 'SPACE / tap to try again', W / 2, 340, 14, '#fff0c0'); ctx.globalAlpha = 1; }
 }
 
 // One fixed 1/120 s step of a cave scene: the game's loop and the solver in design/solutions both use it.
@@ -835,14 +840,15 @@ function frame(now) {
   const onTitle = scene === 'title';
   if (cornerLinks[0] && cornerLinks[0].hidden === onTitle) cornerLinks.forEach(a => { if (a !== reportBtn) { a.hidden = !onTitle; if (!onTitle && document.activeElement === a) a.blur(); } });
   if (reportBtn) {
-    const show = showReport && (onTitle || (scene === 'fail' && sceneT > 0.8)), onFail = scene === 'fail';
+    const show = showReport && (onTitle || (scene === 'fail' && sceneT > 0.8));
     if (reportBtn.hidden === show) { reportBtn.hidden = !show; if (!show && document.activeElement === reportBtn) reportBtn.blur(); }
-    reportBtn.classList.toggle('on-fail', onFail);
+    reportBtn.classList.toggle('on-fail', scene === 'fail');
   }
   requestAnimationFrame(frame);
 }
 
 // ---------- layout ----------
+const probe = document.getElementById('safe-probe');
 function fit() {
   const s = Math.min(innerWidth / W, innerHeight / H);
   const cw = Math.floor(W * s), ch = Math.floor(H * s);
@@ -853,29 +859,31 @@ function fit() {
   const lift = (el, px) => el && el.style.setProperty('--lift', Math.max(10, Math.ceil(px)) + 'px');
   lift(cornerLinks[0], 10);
   lift(cornerLinks[1], isTouch || gap >= 30 * s ? 10 : gap + 30 * s + 2);
-  // Touch buttons: in the gutters beside the canvas when they're wide enough, otherwise over the
-  // lava at the bottom corners, half see-through, below every ledge top (logical y 440).
+  // Touch buttons: in the gutters beside the canvas when they're wide enough clear of a notch, otherwise
+  // over the lava at the bottom corners, half see-through, below every ledge top (logical y 440).
+  // The notch and home-bar insets (env(safe-area-inset-*), read through #safe-probe) are kept clear.
   const B = 56, pad = 14, bottom = gap + ch;
+  const ps = probe ? getComputedStyle(probe) : null, inset = v => Math.max(0, parseFloat(v) || 0);
+  const insL = ps ? inset(ps.paddingLeft) : 0, insR = ps ? inset(ps.paddingRight) : 0, insB = ps ? inset(ps.paddingBottom) : 0;
   const place = (el, x, y) => { if (el) { el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px'; } };
   const [bl, br, bj] = ['left', 'right', 'jump'].map(k => document.querySelector(`#touch [data-k="${k}"]`));
-  const inGutter = side >= 64;
+  const gl = side - insL, gr = side - insR;            // the usable gutters: [insL, side] and [innerWidth - side, innerWidth - insR]
+  const inGutter = Math.min(gl, gr) >= B + 8;
   document.body.classList.toggle('gutter', inGutter);
   if (inGutter) {
-    const cx = side / 2 - B / 2;
-    if (side >= 2 * B + pad + 2 * 8) { place(bl, side / 2 - B - pad / 2, bottom - B - 16); place(br, side / 2 + pad / 2, bottom - B - 16); }
-    else { place(br, cx, bottom - B - 16); place(bl, cx, bottom - 2 * B - 16 - pad); }
-    place(bj, innerWidth - side + cx, bottom - B - 16);
+    const y = Math.min(bottom - 16, innerHeight - Math.max(16, insB)) - B, lc = insL + gl / 2, rc = innerWidth - side + gr / 2;
+    if (gl >= 2 * B + pad + 2 * 8) { place(bl, lc - B - pad / 2, y); place(br, lc + pad / 2, y); }
+    else { place(br, lc - B / 2, y); place(bl, lc - B / 2, y - B - pad); }
+    place(bj, rc - B / 2, y);
   } else {
-    const y = bottom - B - 4;
-    place(bl, side + 12, y); place(br, side + 12 + B + pad, y); place(bj, side + cw - 12 - B, y);
+    const y = Math.min(bottom - 4, innerHeight - Math.max(4, insB)) - B, x0 = Math.max(side, insL), x1 = Math.min(side + cw, innerWidth - insR);
+    place(bl, x0 + 12, y); place(br, x0 + 12 + B + pad, y); place(bj, x1 - 12 - B, y);
   }
   // the speaker button sits under the treasure counter, top right
   if (muteBtn) { muteBtn.style.top = Math.round(gap + 48 * s) + 'px'; muteBtn.style.left = Math.round(side + cw - 44 - 10 * s) + 'px'; }
   // a phone held upright waits under "Turn your phone sideways"
   const upright = isTouch && innerHeight > innerWidth;
   if (upright !== portrait) { portrait = upright; document.body.classList.toggle('portrait', portrait); clearInput(); if (portrait) audioSleep(); else audioWake(); }
-  // on the OUCH! screen, "Report a bug" sits just under "SPACE / tap to try again"
-  if (reportBtn) reportBtn.style.setProperty('--fail-top', Math.round(gap + 368 * s) + 'px');
 }
 addEventListener('resize', fit); addEventListener('orientationchange', fit); fit();
 

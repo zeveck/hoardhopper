@@ -4,7 +4,7 @@
 
 **The feeling:** greedy, cozy delight. Tense, quick hops over lava in the caves; then a warm, slow reward in the lair, where the dragon naps on his gold for as long as the player likes.
 
-**Who plays it, where, how long:** anyone, in a browser on a desktop or a phone held sideways (installable, works offline). A cave takes one to two minutes; a session is a few caves and a nap on the hoard. The hoard is saved, so people come back to make it bigger.
+**Who plays it, where, how long:** anyone, in a browser on a desktop or a phone held sideways (installable, works offline). A cave takes about 30 seconds running ahead, up to a minute and a half at the scroll's pace; a session is a few caves and a nap on the hoard. The hoard is saved, so people come back to make it bigger.
 
 ## What they asked for
 

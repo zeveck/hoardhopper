@@ -32,7 +32,11 @@
   /* Press Start 2P (SIL Open Font License, see fonts/OFL.txt), bundled so the game works offline */
   @font-face { font-family: "Press Start 2P"; font-style: normal; font-weight: 400; font-display: swap;
     src: url(fonts/press-start-2p-latin.woff2) format("woff2"); }
-  :root { --bg: #0b0708; --fg: #f6d58a; }
+  /* The notch and home-bar insets (viewport-fit=cover). game.js reads them through #safe-probe to place the touch buttons. */
+  :root { --bg: #0b0708; --fg: #f6d58a; --safe-t: env(safe-area-inset-top, 0px); --safe-r: env(safe-area-inset-right, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px); }
+  #safe-probe { position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none;
+    padding: 0 var(--safe-r) var(--safe-b) var(--safe-l); }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); overflow: hidden; }
   body { display: flex; align-items: center; justify-content: center; font-family: "Press Start 2P", monospace; touch-action: none; user-select: none; -webkit-user-select: none; }
   canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; background: #000; }
@@ -58,18 +62,19 @@
   #turn svg { width: 72px; height: 72px; fill: none; stroke: currentColor; stroke-width: 3; }
   body.portrait #turn { display: flex; }
   /* Title-screen links. game.js shows them only on the title and lifts them clear of the "M: mute" label. */
-  .corner { position: fixed; bottom: calc(env(safe-area-inset-bottom) + var(--lift, 10px)); padding: 6px 4px; font: 11px/1 "Press Start 2P", monospace;
+  .corner { position: fixed; bottom: calc(var(--safe-b) + var(--lift, 10px)); padding: 6px 4px; font: 11px/1 "Press Start 2P", monospace;
     color: #e8d3a0; text-decoration: none; text-shadow: 2px 2px 0 rgba(0,0,0,.75); opacity: .7; touch-action: manipulation; }
   .corner:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
   @media (hover: hover) { .corner:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; } }
   .corner[hidden] { display: none; }
-  #site-link { left: calc(env(safe-area-inset-left) + 12px); }
-  #gh-link { right: calc(env(safe-area-inset-right) + 12px); }
+  #site-link { left: calc(var(--safe-l) + 12px); }
+  #gh-link { right: calc(var(--safe-r) + 12px); }
   @media (pointer: coarse), (max-width: 700px) { .corner { font-size: 9px; } }
-  /* "Report a bug": top right on the title screen, under the retry prompt on the OUCH! screen (game.js places it). */
-  #report-link { bottom: auto; top: calc(env(safe-area-inset-top) + 10px); right: calc(env(safe-area-inset-right) + 12px);
+  /* "Report a bug": top right on the title; bottom left on the OUCH! screen, clear of the treasure counter and
+     far from "tap to try again" (game.js sets .on-fail). Both keep away from the tap-to-play prompts. */
+  #report-link { bottom: auto; top: calc(var(--safe-t) + 10px); right: calc(var(--safe-r) + 12px);
     background: none; border: 0; margin: 0; cursor: pointer; }
-  #report-link.on-fail { top: var(--fail-top, 70%); right: auto; left: 50%; transform: translateX(-50%); }
+  #report-link.on-fail { top: auto; bottom: calc(var(--safe-b) + 10px); right: auto; left: calc(var(--safe-l) + 12px); }
   /* The bug report form, in the game's colours. It must stay selectable so phones can type into it. */
   gh-feedback { -webkit-user-select: text; user-select: text; touch-action: auto;
     --gh-feedback-bg: #24130d; --gh-feedback-text: #f6e2b0; --gh-feedback-border: #6b4426; --gh-feedback-input-bg: #160b07; }
@@ -77,6 +82,7 @@
 </head>
 <body>
 <canvas id="game" width="960" height="540"></canvas>
+<div id="safe-probe" aria-hidden="true"></div>
 <div id="touch">
   <button data-k="left" aria-label="Left"><svg viewBox="0 0 10 10"><path d="M8.5 1v8L1.5 5z"/></svg></button>
   <button data-k="right" aria-label="Right"><svg viewBox="0 0 10 10"><path d="M1.5 1v8l7-4z"/></svg></button>

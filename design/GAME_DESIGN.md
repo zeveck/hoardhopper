@@ -26,7 +26,7 @@ A tiny, greedy dragon filling his cave with gold, then curling up on it, purring
 ## Core loop
 
 - **10 seconds:** run and hop from ledge to ledge ahead of the scroll, using the flap to stretch a jump or reach a bonus ledge; snatch coins in arcs over the gaps; dodge spikes, fireballs and falling rocks.
-- **1 minute:** a whole cave (8,000 to 10,700 px at 112 to 154 px/s, about 1 to 1.5 minutes), ending at the glowing LAIR entrance.
+- **1 minute:** a whole cave (8,000 to 10,700 px; the scroll runs 112 to 154 px/s and the dragon 300 px/s, so about 30 seconds running ahead, up to a minute and a half at the scroll's pace), ending at the glowing LAIR entrance.
 - **Session:** the lair: the haul flies onto the pile, the total counts up, a new stage roars; rest, then the next cave. Four caves, then round again one level deeper, forever.
 - **The mechanic it lives or dies by:** the hop-and-flap over lava while the cave scrolls.
 
