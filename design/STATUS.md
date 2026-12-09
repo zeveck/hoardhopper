@@ -48,7 +48,7 @@ From: zeveck/hoardhopper (local clone /workspaces/gg-test5/hoardhopper), finish 
 - [x] Records: STATUS, BRIEF, GAME_DESIGN, ORIGINAL, ASSETS written; .gitignore and .gitattributes brought up to date
 - [x] 3 Design review: 1 round (player, builder, art and sound), converged; decisions in GAME_DESIGN.md, log in REVIEW_LOG.md
 - [x] Share design + plans card: design shared at https://synapticnoise.com/plans/hoard-hopper/ (as a page, no mock pictures); plans card added at https://synapticnoise.com/plans/ (status Published, Play + Design links; the Plan link to the repo's design/ folder is added once design/ is on main, at publish)
-- [ ] 4 Assets (none planned)
+- [x] 4 Assets: none made (the art and sound review found no gap); all original
 - [x] 5 Build (test hook + bot + recorded solutions; clearly-broken fixes): `window.__game` hook; `design/solutions/solve.mjs` found zero-hurt runs for levels 0-4 with the game's own code, replayed by real keys in Chromium bit-for-bit; the phone and other fixes from the review (mute tap, speaker button, cave-only touch buttons in gutters or over the lava, 12 px text, portrait notice, sleep when hidden, Shift+R confirm, Up/W to start); mechanics and levels unchanged
 - [x] 6 Play-test: `design/solutions/playtest.mjs` at 1280x720 and 844x390, 852x393, 667x375 (touch): every screen, real keys/clicks/touches, OUCH! and Report a bug, hoard stages, portrait, hide; all checks pass, no console errors; offline and update pass on a stamped copy (`sw-check.mjs`); screenshots in design/screenshots/finish/ (3 curated in git)
 - [x] 7 Final review: playtester + bug hunter (no must-fix); fixes c21c1f5 (readable title/lair/OUCH! text, safe-area insets, page-wide taps)
