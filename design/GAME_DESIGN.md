@@ -195,3 +195,29 @@ Everything new is optional; the game as it is stays whole. Drop first, in order:
 - [ ] Progress is saved and restored.
 - [ ] (Web) Installs as an app and works offline.
 - [ ] Every kept quirk in `design/ORIGINAL.md` is still there.
+
+## Decisions after design review round 1 (2026-12-09; these override "What this finish adds" where they differ)
+
+**Proof that every cave can be finished (deterministic)**
+- `window.__game` hook: `state()` (scene, level, levelTime, step, player x/y/vx/vy/onGround/hearts, camX, bagValue, hurts, endX, hoard), `goToLevel(n)` (starts level n and snaps straight to play with `levelTime = 0`, so every run starts identically), `runUntil(step)` / `pause()` / `resume()` (the fixed 1/120 s update loop stops at an exact step, so a real `keyboard.down/up` can land between steps), `snapshot()` / `restore()` (player, camX, levelTime, step, stalactites, items, bag, hearts) for the solver, and `setBot(fn|null)` over the existing `botInput`.
+- A solver in `design/solutions/solve.mjs` (outside `game/`, so the service worker never ships it) searches over the real `physStep` with macro actions (run, jump with a hold length, flap at a chosen step), depth-first with beam pruning, **requiring zero hurts**. It records each solution as key events by sim step: `design/solutions/level-<n>.json` for levels 0–3 (the four caves) and level 4 (Ember Caverns at depth 2, the first with the flap needed). `design/solutions/replay.mjs` replays each with real key presses in a browser, pausing at each recorded step, and checks the cave ends with zero hurts. A test also dies at the very end of a cave and checks OUCH! → retry works.
+
+**Phone fixes (the "clearly broken" list)**
+- **Mute tap:** the mute zone is checked before a tap counts as "start/advance", and returns early.
+- **Mute on touch:** a small speaker icon button (at least 44 CSS px) in the top-right, below the treasure counter, on touch devices; the "M: mute" label shows only for keyboards.
+- **Touch buttons:** shown only in the cave scene (not title, lair, OUCH!). Layout rule: if the letterbox gutter beside the canvas is at least 64 CSS px, ◀ ▶ sit in the left gutter and ▲ in the right gutter (56 px buttons); otherwise they overlay at about 50% opacity, 56 px, inside the lava band (below logical y 492), clear of the play area. Checked at 844x390, 852x393 and 667x375.
+- **Text:** a minimum of 12 logical px everywhere (desktop too); the title hint and lair footer lines are split onto two lines so they fit 960 px; on touch the wording says "Hold ◀ ▶ to move, ▲ to jump, ▲ again in the air to flap" and "Tap to start/continue".
+- **Portrait phones:** a "Turn your phone sideways" overlay on touch devices in portrait; the game is frozen while it shows.
+- **Backgrounded tab/app:** music and sound suspend while hidden and resume when visible (unless muted); held keys and touch buttons are cleared on blur and hide, so the dragon never runs on by itself.
+- **Shift+R** (wipe the hoard) asks first: "Press Shift+R again to reset your hoard", within 3 s.
+- Up and W also start, continue and retry, like Space.
+
+**Kept as they are:** every quirk in ORIGINAL.md (no pause screen; the cave's push; one flap per jump; treasure loss; fixed seeds; the endless loop; touch buttons on touchscreen laptops; "Cave 5" at depth 2).
+
+**Service worker:** unchanged behaviour (a returning player gets the new version on the launch after the update, as before); offline and update are checked on a stamped copy (`?sw=1`, VERSION changed, reload twice, old cache deleted). Test files stay outside `game/`.
+
+**Pages workflow:** the current two-job template, keeping this game's stamp step and its exclusions; the deploy runs once the branch is merged into main.
+
+**Assets:** none new (the art and sound review found no gap). The trailer shows a hurt as a blink-and-shake moment, and the lair stash and stage roar.
+
+Definition of done adds: solutions for levels 0–4 replay with zero hurts by real keys; backgrounding stops the music; portrait shows the turn-sideways notice; mute works on touch without starting the game; no text below 12 logical px; touch buttons clear of the play area at the three phone sizes.

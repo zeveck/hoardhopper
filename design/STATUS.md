@@ -46,7 +46,7 @@ From: zeveck/hoardhopper (local clone /workspaces/gg-test5/hoardhopper), finish 
 - [x] Preflight
 - [x] Survey + plan approved
 - [x] Records: STATUS, BRIEF, GAME_DESIGN, ORIGINAL, ASSETS written; .gitignore and .gitattributes brought up to date
-- [ ] 3 Design review
+- [x] 3 Design review: 1 round (player, builder, art and sound), converged; decisions in GAME_DESIGN.md, log in REVIEW_LOG.md
 - [ ] Share design + plans card
 - [ ] 4 Assets (none planned)
 - [ ] 5 Build (test hook + bot + recorded solutions; clearly-broken fixes)
