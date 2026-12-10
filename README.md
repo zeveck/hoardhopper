@@ -85,7 +85,7 @@ audiogen creates audio with ElevenLabs. It composed a theme for each cave and a 
 
 Later, Hoard Hopper was finished with gamegen, Claude Code's game-making plugin, with this command:
 
-> /gamegen:gamegen --finish /workspaces/gg-test5/hoardhopper --in-place --leeway little --share-design --mockups 0 --art-sheet --walkthrough --trailer --feedback --publish
+> /gamegen:gamegen --finish ./hoardhopper --in-place --leeway little --share-design --mockups 0 --art-sheet --walkthrough --trailer --feedback --publish
 
 "Leeway little" means gamegen kept the game as it was and fixed only what was clearly broken. It made no new art or sound; every picture, animation, song and sound above is the original's. It kept every mechanic, cave and number, and the original's quirks too (the cave pushing you along, one flap per jump, the same layout every time you play a cave, the endless loop one level deeper). What gamegen did:
 

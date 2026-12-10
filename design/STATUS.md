@@ -10,11 +10,11 @@
 
 3. (2026-12-09)
 
-   > /gamegen:gamegen --finish /workspaces/gg-test5/hoardhopper --in-place --leeway little --share-design --mockups 0 --art-sheet --walkthrough --trailer --feedback --publish
+   > /gamegen:gamegen --finish ./hoardhopper --in-place --leeway little --share-design --mockups 0 --art-sheet --walkthrough --trailer --feedback --publish
 
    Plan approval: "yes"
 
-From: zeveck/hoardhopper (local clone /workspaces/gg-test5/hoardhopper), finish in place on branch gamegen-finish, leeway little
+From: zeveck/hoardhopper (a local clone), finish in place on branch gamegen-finish, leeway little
 
 ## Settings
 
