@@ -75,6 +75,10 @@
   #report-link { bottom: auto; top: calc(var(--safe-t) + 10px); right: calc(var(--safe-r) + 12px);
     background: none; border: 0; margin: 0; cursor: pointer; }
   #report-link.on-fail { top: auto; bottom: calc(var(--safe-b) + 10px); right: auto; left: calc(var(--safe-l) + 12px); }
+  /* Its button on a controller, shown while one is in use (PlayStation's square is drawn). */
+  #report-key:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-right: 8px;
+    box-sizing: border-box; border: 1.5px solid currentColor; border-radius: 50%; background: #1a0e08; vertical-align: middle; }
+  #report-key.square::before { content: ""; width: 6px; height: 6px; border: 1.5px solid currentColor; }
   /* The bug report form, in the game's colours. It must stay selectable so phones can type into it. */
   gh-feedback { -webkit-user-select: text; user-select: text; touch-action: auto;
     --gh-feedback-bg: #24130d; --gh-feedback-text: #f6e2b0; --gh-feedback-border: #6b4426; --gh-feedback-input-bg: #160b07; }
@@ -95,7 +99,7 @@
 <div id="turn" role="alert"><svg viewBox="0 0 72 72"><rect x="12" y="12" width="26" height="46" rx="4"/><path d="M47 16a22 22 0 0 1 14 24M61 40l-7-3M61 40l3-7"/></svg><div>Turn your phone sideways</div></div>
 <a id="site-link" class="corner" href="https://synapticnoise.com/" hidden>synapticnoise.com</a>
 <a id="gh-link" class="corner" href="https://github.com/zeveck/hoardhopper" target="_blank" rel="noopener" title="Hoard Hopper on GitHub: how it was made" aria-label="Hoard Hopper on GitHub: how it was made" hidden>GitHub</a>
-<button id="report-link" class="corner" type="button" title="Report a bug (Ctrl+Shift+F)" hidden>Report a bug</button>
+<button id="report-link" class="corner" type="button" title="Report a bug (Ctrl+Shift+F)" hidden><span id="report-key" hidden></span>Report a bug</button>
 <gh-feedback id="report" trigger="none" repo="zeveck/hoardhopper" template="bug.yml"
   types="bug,feature" theme="dark" color="#b8461c"></gh-feedback>
 <script>

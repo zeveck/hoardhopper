@@ -14,6 +14,12 @@
 
    Plan approval: "yes"
 
+4. (2026-12-11)
+
+   > --gamepad
+
+   In the owner's words: "Do --gamepad everywhere"
+
 From: zeveck/hoardhopper (a local clone), finish in place on branch gamegen-finish, leeway little
 
 ## Settings
@@ -29,6 +35,7 @@ From: zeveck/hoardhopper (a local clone), finish in place on branch gamegen-fini
 - Art sheet: yes
 - Walkthrough: yes
 - Trailer: yes (ffmpeg 5.1.9 ok)
+- Gamepad: yes
 - Feedback: on (already in the game: title and OUCH! screens, Ctrl+Shift+F)
 - Publish: yes, at the end; address https://hoardhopper.synapticnoise.com (repo zeveck/hoardhopper, public; Pages from gamegen-style workflow)
 - Gallery: zeveck/synapticnoise
@@ -58,3 +65,8 @@ From: zeveck/hoardhopper (a local clone), finish in place on branch gamegen-fini
 - [x] Trailer: media/trailer.mp4, page: https://synapticnoise.com/plans/hoard-hopper/trailer/ (46.7 s, 1920x1080, real play with the game's own sound effects and its main theme, music-cave1, under the whole trailer; recorded with the test hook's __game.setMusic(false); on https://synapticnoise.com/trailers/ too)
 - [x] 9 Wrap-up: README rewritten (play on desktop and phones, links to play, trailer, walkthrough, art sheet and design, an honest making-of, replaying the tests, credits), its 7 screenshots retaken at 1280x720; social card and page tags checked (unchanged); media/github-social.jpg (1280x640, from design/github-social.html); pages.yml now the two-job template with the same stamp step
 - [x] Publish (2026-12-10): main fast-forwarded to gamegen-finish and pushed (deploy of e0d5925); live: no console errors, portrait notice shows, all five recorded runs pass on the live site by real keys (zero hurts) plus die/retry; plans card now "Finished with gamegen" with a Plan link, design page and walkthrough wording updated
+
+## Change (2026-12-11): controller support (`--gamepad`)
+
+- [x] Built: the whole game by controller, PlayStation names first (all in game/game.js, "controller"; the scheme is in GAME_DESIGN.md "Controls"). Play-tested with a pretend controller (PlayStation, Xbox and Nintendo names) at 1280x720, 844x390 and 667x375: every screen, and all five recorded runs by d-pad and stick, ending exactly where the keyboard's do. The same presses on a key and on the controller move the dragon identically at 30, 60, 75, 144 and 240 frames a second. Without a controller, every picture checked is identical except the title's "any button". Not yet tried with a real controller.
+- [x] Published 2026-12-11.

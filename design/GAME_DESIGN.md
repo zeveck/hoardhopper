@@ -32,18 +32,22 @@ A tiny, greedy dragon filling his cave with gold, then curling up on it, purring
 
 ## Controls
 
-| Action | Keyboard | Touch |
-|---|---|---|
-| Move left / right | Left / Right arrows, A / D | ◀ ▶ buttons, bottom left (72 px circles, 14 px apart, 16 px from the edges) |
-| Jump; again in the air to flap | Space, W, Up (also Z, undocumented) | ▲ button, bottom right (88 px circle) |
-| Start, continue, retry, leave the lair, skip the stash | Space or Enter | tap anywhere on the canvas, or the ▲ button |
-| Mute | M | tap the "M: mute" label, bottom right of the canvas (a 120 x 30 logical-px zone) |
-| Reset the hoard (title only) | Shift+R | none |
-| Report a bug | Ctrl+Shift+F, or the "Report a bug" button | the "Report a bug" button (title, top right; OUCH! screen, under the retry line) |
+| Action | Keyboard | Touch | Controller (PlayStation names) |
+|---|---|---|---|
+| Move left / right | Left / Right arrows, A / D | ◀ ▶ buttons, bottom left (72 px circles, 14 px apart, 16 px from the edges) | left stick or d-pad |
+| Jump; again in the air to flap | Space, W, Up (also Z, undocumented) | ▲ button, bottom right (88 px circle) | ✕ (bottom) |
+| Start, continue, retry, leave the lair, skip the stash | Space or Enter | tap anywhere on the canvas, or the ▲ button | ✕ (Options also starts from the title) |
+| Mute | M | tap the "M: mute" label, bottom right of the canvas (a 120 x 30 logical-px zone) | Create |
+| Reset the hoard (title only) | Shift+R | none | △ (top), twice, at least 0.6 s apart |
+| Report a bug | Ctrl+Shift+F, or the "Report a bug" button | the "Report a bug" button (title, top right; OUCH! screen, under the retry line) | □ (left) opens it, ○ (right) closes it; filling it in needs a keyboard |
+| Pause (caves only) | none | none | Options; ✕, ○ or Options goes on |
 
 - Holding jump gives a full jump; letting go early cuts it short.
 - Phones: landscape (the manifest locks it; the 16:9 canvas needs it). The touch buttons show when the device reports touch (`ontouchstart` or `maxTouchPoints > 0`); they float over the canvas's bottom corners.
-- No gamepad support.
+- Controllers (2026-12-11): read once a frame, before the cave moves, into the same jump and run input as the keys, so a jump by controller is exactly a jump by key: the same buffer, the same short hop on letting go. The stick runs left or right at full speed past 0.35 sideways (lets go at 0.25), as a key does: no half speeds.
+- Prompts name the keys or the controller's own buttons, whichever the player touched last (PlayStation's symbols are drawn; Xbox and Nintendo have their letters). The press that first shows the browser a controller only wakes it up.
+- Only a controller can pause: Options, or unplugging it in a cave ("Controller disconnected"). A key, a tap or the controller goes on; that press doesn't jump. The keyboard and touch still have no pause, as in the original.
+- Browsers don't all count a controller's button as permission to play sound: until a key or a click, the title and the pause screen say "Press any key or click once for sound".
 
 ## Structure and difficulty
 
@@ -96,7 +100,7 @@ Level n (0-based) is cave `n % 4` at loop `floor(n / 4)`; the HUD shows "(Depth 
 - **Exit:** the dragon runs right as the screen fades to gold (1.3 s).
 - **Lair:** the dragon trots in, stands while the haul flies onto the pile (several pieces at a time for big hauls), flies up onto the pile, then lounges with Zzz's and purrs. Header: THE HOARD, total gold, the stage name, "+N from <cave>". Footer: "SPACE / tap to skip" during the stash, then "Rest as long as you like. Press SPACE / tap to venture into <next cave>".
 - **OUCH!:** as above, with "Report a bug" under the retry line.
-- **No pause screen, no settings screen** (mute is a key or a tap). While the bug form is open the game freezes.
+- **No settings screen** (mute is a key or a tap), **and no pause screen,** except with a controller: "Paused" over the dimmed cave. While the bug form is open the game freezes.
 
 ## Juice
 

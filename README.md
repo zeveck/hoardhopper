@@ -36,10 +36,11 @@ At the end of every cave, your dragon flies home and stashes the haul. The pile 
 - **Start, continue, try again:** Space, W, Up or Enter, or tap the game.
 - **Mute:** M.
 - **Reset your hoard:** Shift+R on the title screen. It asks first: press Shift+R again within 3 seconds to really start over.
+- **With a controller:** plug in a PlayStation 5 controller (or an Xbox, Switch Pro or similar one), by USB or Bluetooth, and press any button. Move with the **left stick or d-pad**; **✕** jumps, flaps, starts and goes on; **Options** pauses; **Create** mutes; **△** twice on the title resets your hoard. It works best in Chrome or Edge. Your browser may stay silent until you press a key or click once.
 - **On a phone,** hold it sideways (it asks you to turn it if you don't). In the caves, hold ◀ ▶ to move and tap ▲ to jump (▲ again in the air to flap); the buttons sit beside the game or over the lava, out of the way. Tap anywhere to start or go on. The speaker button under your treasure counter, top right, turns the sound on and off. On Android you can install it from Chrome's menu (**Install app**) to play full screen, even offline.
 - **Found a bug?** Press Ctrl+Shift+F, or pick **Report a bug** on the title or OUCH! screen (you'll need a GitHub account).
 
-You have three hearts per cave. Getting hurt shakes a little treasure loose, and if you run out of hearts you'll try that cave again. Don't worry: the hoard back home is always safe. There's no pause button, but the game waits (and goes quiet) whenever you switch away from it.
+You have three hearts per cave. Getting hurt shakes a little treasure loose, and if you run out of hearts you'll try that cave again. Don't worry: the hoard back home is always safe. There's no pause button (unless you're playing with a controller), but the game waits (and goes quiet) whenever you switch away from it.
 
 ## How it was made
 

@@ -126,7 +126,11 @@ function openReport() { freezeForReport(); fb.open(); }
 // ---------- input ----------
 const keys = { left: false, right: false, jump: false };
 let jumpPressed = false, anyPressed = false;
-function clearInput() { keys.left = keys.right = keys.jump = false; jumpPressed = anyPressed = false; }
+function clearInput() { keys.left = keys.right = keys.jump = false; jumpPressed = anyPressed = false; pad.resync = true; }
+// What the player touched last, so the prompts name its keys or buttons.
+let lastInput = 'keyboard';
+addEventListener('keydown', () => { lastInput = 'keyboard'; }, true);
+addEventListener('pointerdown', e => { lastInput = e.pointerType === 'touch' ? 'touch' : 'keyboard'; }, true);
 const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 const muteBtn = document.getElementById('mute-btn');
 let portrait = false;                      // a touch device held upright: the game waits under "Turn your phone sideways"
@@ -142,6 +146,8 @@ addEventListener('keydown', e => {
   if (fromReport(e)) return;
   initAudio(); if (actx && actx.state === 'suspended') actx.resume();
   const k = KEYMAP[e.code];
+  // paused (from a controller): a key goes on, and that's all it does until it's let go
+  if (padPaused && (k || e.code === 'Enter' || e.code === 'Escape')) { padPaused = false; if (k) keys[k] = true; e.preventDefault(); return; }
   if (k) { if (k === 'jump' && !keys.jump) jumpPressed = true; keys[k] = true; e.preventDefault(); }
   if (e.code === 'KeyM') toggleMute();
   if (e.code === 'Enter' || e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') anyPressed = true;
@@ -156,6 +162,7 @@ document.addEventListener('pointerdown', e => {
   // the "M: mute" label (keyboards only) mutes, and that's all the tap does
   const r = canvas.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
   if (!isTouch && x > W - 160 && y > H - 30) { toggleMute(); return; }
+  if (padPaused) { padPaused = false; return; }
   anyPressed = true;
 });
 if (isTouch) document.body.classList.add('touch');
@@ -170,7 +177,7 @@ addEventListener('pagehide', clearInput);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { clearInput(); audioSleep(); } else audioWake(); });
 document.querySelectorAll('#touch button').forEach(b => {
   const k = b.dataset.k;
-  b.addEventListener('pointerdown', e => { if (fromReport(e)) return; e.preventDefault(); initAudio(); if (actx && actx.state === 'suspended') actx.resume(); if (k === 'jump') { jumpPressed = true; anyPressed = true; } keys[k] = true; });
+  b.addEventListener('pointerdown', e => { if (fromReport(e)) return; e.preventDefault(); initAudio(); if (actx && actx.state === 'suspended') actx.resume(); if (padPaused) { padPaused = false; return; } if (k === 'jump') { jumpPressed = true; anyPressed = true; } keys[k] = true; });
   const up = e => { e.preventDefault(); keys[k] = false; };
   b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
 });
@@ -182,6 +189,132 @@ cornerLinks.forEach(a => a.addEventListener('keydown', e => { if (e.code === 'En
 if (reportBtn) {
   reportBtn.addEventListener('keydown', e => { if (e.code === 'Space') e.stopPropagation(); });
   reportBtn.addEventListener('click', openReport);
+}
+
+// ---------- controller ----------
+// Read once a frame, before the cave moves, and fed into the same input as the keys: the left stick or the
+// d-pad runs, the bottom face button (PlayStation's cross) jumps. Without a controller none of it does anything.
+const pad = { connected: false, seen: false, resync: false, id: '', family: 'xbox', standard: true, held: [], left: false, right: false, jump: false };
+let padPaused = false, padLost = false, pauseArt = null;
+const padOn = () => pad.connected && lastInput === 'gamepad';
+const PAD_NAMES = {
+  ps: { create: 'Create', options: 'Options' },                 // the four face buttons are drawn as shapes
+  xbox: { bottom: 'A', right: 'B', left: 'X', top: 'Y', create: 'View', options: 'Menu' },
+  nintendo: { bottom: 'B', right: 'A', left: 'Y', top: 'X', create: '-', options: '+' },
+};
+function pollPad() {
+  let p = null;
+  try { for (const q of navigator.getGamepads?.() || []) if (q && q.connected) { p = q; break; } } catch (e) {}
+  if (!p) {
+    if (pad.connected && lastInput === 'gamepad' && (scene === 'intro' || scene === 'play')) { padLost = true; pausePad(); }
+    pad.connected = pad.left = pad.right = pad.jump = false; pad.held = [];
+    return;
+  }
+  // The press that shows the browser a controller only says "I'm here". The same goes for one held when the game comes back.
+  const fresh = !pad.connected || pad.resync, was = pad.held, ranLeft = pad.left, ranRight = pad.right;
+  pad.connected = pad.seen = true; pad.resync = padLost = false; pad.standard = p.mapping === 'standard';
+  if (p.id !== pad.id) {
+    pad.id = p.id;                         // Xbox first: an "Xbox Wireless Controller" is a "wireless controller" too
+    pad.family = /045e|xbox|xinput/i.test(p.id) ? 'xbox' : /057e|pro controller|joy-con/i.test(p.id) ? 'nintendo'
+      : /054c|dualsense|dualshock|playstation|wireless controller/i.test(p.id) ? 'ps' : 'xbox';
+  }
+  const held = pad.held = Array.from(p.buttons, b => b.pressed);
+  const x = p.axes[0] || 0, live = Math.hypot(x, p.axes[1] || 0) > 0.25;
+  pad.left = !!held[14] || (live && x < (ranLeft ? -0.25 : -0.35));
+  pad.right = !!held[15] || (live && x > (ranRight ? 0.25 : 0.35));
+  pad.jump = !!held[0];
+  if (fresh ? held.some(Boolean) : held.some((h, i) => h && !was[i]) || (pad.left && !ranLeft) || (pad.right && !ranRight)) {
+    lastInput = 'gamepad';
+    // Browsers allow sound only after a key or a click; not all count a controller's buttons.
+    if (navigator.userActivation?.hasBeenActive) { initAudio(); if (actx && actx.state === 'suspended' && !portrait) actx.resume(); }
+  }
+  if (!fresh) held.forEach((h, i) => { if (h && !was[i]) padPress(i); });
+}
+function padPress(i) {
+  if (fb?.isOpen || reportOpen()) { if (i === 1) fb.close(); return; }   // the bug form needs a keyboard: the controller only closes it
+  if (portrait) return;
+  if (i === 8) return toggleMute();
+  if (padPaused) { if (i === 0 || i === 1 || i === 9) padPaused = false; return; }
+  if (i === 0) { jumpPressed = anyPressed = true; }
+  else if (i === 9) { if (scene === 'title') anyPressed = true; else pausePad(); }
+  else if (i === 2) { if (reportBtn && !reportBtn.hidden) openReport(); }
+  else if (i === 3 && scene === 'title' && save.hoard > 0) {
+    if (resetAsk - performance.now() <= 2400) askReset();       // a quick double press isn't a yes
+  }
+}
+// Only a controller pauses the game: its Options button, or unplugging it in a cave.
+function pausePad() {
+  if (padPaused || (scene !== 'intro' && scene !== 'play')) return;
+  padPaused = true; jumpPressed = false;
+  if (scene === 'intro') drawIntro(false); else drawLevel(false);
+  pauseArt ||= document.createElement('canvas'); pauseArt.width = W; pauseArt.height = H;
+  pauseArt.getContext('2d').drawImage(canvas, 0, 0);
+}
+function drawPause() {
+  ctx.drawImage(pauseArt, 0, 0);
+  ctx.fillStyle = 'rgba(10,5,2,.72)'; ctx.fillRect(0, 0, W, H);
+  text('Paused', W / 2, 220, 30, '#ffd34d');
+  if (padLost) {
+    text('Controller disconnected', W / 2, 272, 14, '#ff9a7a');
+    text(`Connect it again, or ${isTouch ? 'tap' : 'press SPACE / tap'} to go on`, W / 2, 316, 14, '#fff0c0');
+  } else {
+    if (padOn()) padText('{bottom} or {options} to go on', W / 2, 290, 14, '#fff0c0');
+    else text(isTouch ? 'Tap to go on' : 'SPACE / tap to go on', W / 2, 290, 14, '#fff0c0');
+    padNote(340);
+  }
+  drawMute();
+}
+function padNote(y) {
+  if (!padOn()) return;
+  if (!actx && !muted) text(isTouch ? 'Tap the screen once for sound' : 'Press any key or click once for sound', W / 2, y, 12, '#ffe680');
+  else if (!pad.standard) text('Controllers work best in Chrome or Edge', W / 2, y, 12, '#ffe680');
+}
+// One line of words and buttons: "{bottom} to jump".
+const padParts = str => str.split(/(\{\w+\})/).filter(Boolean).map(s => s[0] === '{' ? { btn: s.slice(1, -1) } : { s });
+function padPartWidth(p, size) {
+  if (!p.btn) return ctx.measureText(p.s).width;
+  const name = PAD_NAMES[pad.family][p.btn];
+  return name && name.length > 1 ? ctx.measureText(name).width + size * 0.9 : size * 1.5;
+}
+function padTextWidth(str, size) {
+  size = Math.max(size, textMin); ctx.font = `${size}px "Press Start 2P", monospace`;
+  return padParts(str).reduce((w, p) => w + padPartWidth(p, size), 0);
+}
+function padText(str, x, y, size = 12, color = '#f6d58a', align = 'center') {
+  const w = padTextWidth(str, size); size = Math.max(size, textMin);
+  let cx = align === 'right' ? x - w : x - w / 2;
+  for (const p of padParts(str)) {
+    const pw = padPartWidth(p, size);
+    if (p.btn) drawPadButton(p.btn, cx, y, pw, size); else text(p.s, cx, y, size, color, 'left');
+    cx += pw;
+  }
+}
+// PlayStation's symbols are drawn as shapes: the font has none.
+function drawPadButton(btn, x, y, w, size) {
+  const r = size * 0.75, cx = x + w / 2, k = r * 0.42, name = PAD_NAMES[pad.family][btn];
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(x, y - r, w, r * 2, r);
+  ctx.fillStyle = '#1a0e08'; ctx.fill();
+  ctx.strokeStyle = '#fff0c0'; ctx.lineWidth = Math.max(1.5, r * 0.14); ctx.stroke();
+  if (name) text(name, cx + size * 0.06, y + size * 0.06, size, '#fff0c0', 'center', false);
+  else {
+    ctx.lineWidth = r * 0.22; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath();
+    if (btn === 'bottom') { ctx.moveTo(cx - k, y - k); ctx.lineTo(cx + k, y + k); ctx.moveTo(cx + k, y - k); ctx.lineTo(cx - k, y + k); }
+    else if (btn === 'right') ctx.arc(cx, y, r * 0.5, 0, Math.PI * 2);
+    else if (btn === 'left') ctx.rect(cx - k, y - k, k * 2, k * 2);
+    else { ctx.moveTo(cx, y - r * 0.55); ctx.lineTo(cx + r * 0.52, y + r * 0.36); ctx.lineTo(cx - r * 0.52, y + r * 0.36); ctx.closePath(); }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+// The "Report a bug" button names its controller button while one is in use.
+const reportKey = document.getElementById('report-key');
+function markReportKey() {
+  if (!reportKey) return;
+  const name = PAD_NAMES[pad.family].left || '';
+  if (reportKey.hidden === padOn()) reportKey.hidden = !padOn();
+  if (reportKey.textContent !== name) reportKey.textContent = name;
+  reportKey.classList.toggle('square', !name);
 }
 
 // ---------- helpers ----------
@@ -489,7 +622,7 @@ function respawn() {
 
 function updatePlayer(dt) {
   const P = player;
-  const inp = botInput ? botInput(dt) : { dir: (keys.right ? 1 : 0) - (keys.left ? 1 : 0), held: keys.jump, press: jumpPressed };
+  const inp = botInput ? botInput(dt) : { dir: (keys.right || pad.right ? 1 : 0) - (keys.left || pad.left ? 1 : 0), held: keys.jump || pad.jump, press: jumpPressed };
   jumpPressed = false;
   const ev = physStep(P, inp, dt, level, levelTime);
   if (ev === 'jump') sfx('sfx-jump', 0.6);
@@ -616,7 +749,7 @@ function drawDragon(name, feetX, feetY, face, scale = SPRITE, alpha = 1) {
   if (face < 0) { ctx.scale(-1, 1); ctx.drawImage(im, -cx, 0, w, h); } else ctx.drawImage(im, -cx, 0, w, h);
   ctx.restore();
 }
-function drawHUD() {
+function drawHUD(mute = true) {
   const L = level;
   for (let i = 0; i < 3; i++) drawHeart(20 + i * 34, 22, i < player.hearts);
   text(L.cave.name + (L.loop ? `  (Depth ${L.loop + 1})` : ''), W / 2, 22, 12, L.cave.edge);
@@ -624,23 +757,23 @@ function drawHUD() {
   text(fmt(bagValue), W - 170, 24, 14, '#ffe680', 'left');
   ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(W / 2 - 150, 38, 300, 8);
   ctx.fillStyle = L.cave.edge; ctx.fillRect(W / 2 - 150, 38, 300 * clamp(player.x / L.endX, 0, 1), 8);
-  drawMute();
+  if (mute) drawMute();
 }
 // keyboards only: on touch devices the speaker button (index.html) mutes
 // (on a dark pill, so it reads over the lava)
 function drawMute() {
   if (isTouch) return;
-  const str = muted ? 'M: sound off' : 'M: mute', size = Math.max(12, textMin);
-  ctx.font = `${size}px "Press Start 2P", monospace`;
-  const w = ctx.measureText(str).width;
+  const str = (padOn() ? '{create}' : 'M') + (muted ? ': sound off' : ': mute'), size = Math.max(12, textMin);
+  const w = padTextWidth(str, size);
   ctx.fillStyle = 'rgba(10,5,2,.55)'; ctx.beginPath(); ctx.roundRect(W - 16 - w, H - 12 - size / 2 - 5, w + 12, size + 10, 6); ctx.fill();
-  text(str, W - 10, H - 12, 12, 'rgba(246,213,138,.9)', 'right');
+  if (padOn()) padText(str, W - 10, H - 12, 12, 'rgba(246,213,138,.9)', 'right');
+  else text(str, W - 10, H - 12, 12, 'rgba(246,213,138,.9)', 'right');
 }
 function drawHeart(x, y, full) {
   const px = [[0,1,1,0,1,1,0],[1,1,1,1,1,1,1],[1,1,1,1,1,1,1],[0,1,1,1,1,1,0],[0,0,1,1,1,0,0],[0,0,0,1,0,0,0]];
   for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) if (px[r][c]) { ctx.fillStyle = full ? (r === 1 && c === 1 ? '#ffb0b0' : '#e8203a') : 'rgba(80,30,30,.8)'; ctx.fillRect(x + c * 4 - 14, y + r * 4 - 12, 4, 4); }
 }
-function drawLevel() {
+function drawLevel(mute = true) {
   const t = levelTime, sx = shake > 0 ? (Math.random() - .5) * 10 : 0, sy = shake > 0 ? (Math.random() - .5) * 8 : 0;
   ctx.save(); ctx.translate(sx, sy);
   drawBackground(IMG[level.cave.bg], camX, 0.35);
@@ -660,7 +793,7 @@ function drawLevel() {
   drawParticles(camX);
   drawLava(camX, t);
   ctx.restore();
-  drawHUD();
+  drawHUD(mute);
 }
 
 // ---------- lair ----------
@@ -749,9 +882,11 @@ function drawLair() {
     const next = CAVES[save.level % 4], depth = Math.floor(save.level / 4);
     ctx.globalAlpha = 0.8 + 0.2 * Math.sin(sceneT * 3);
     text('Rest as long as you like.', W / 2, big ? 489 : 496, 12, '#fff0c0');
-    text(`${isTouch ? 'Tap' : big ? 'SPACE / tap' : 'Press SPACE / tap'} to venture into ${next.name}${depth ? ' (Depth ' + (depth + 1) + ')' : ''}`, W / 2, big ? 515 : 516, 12, '#fff0c0');
+    if (padOn()) padText(`{bottom} to venture into ${next.name}${depth ? ' (Depth ' + (depth + 1) + ')' : ''}`, W / 2, big ? 515 : 516, 12, '#fff0c0');
+    else text(`${isTouch ? 'Tap' : big ? 'SPACE / tap' : 'Press SPACE / tap'} to venture into ${next.name}${depth ? ' (Depth ' + (depth + 1) + ')' : ''}`, W / 2, big ? 515 : 516, 12, '#fff0c0');
     ctx.globalAlpha = 1;
-  } else text(isTouch ? 'Tap to skip' : 'SPACE / tap to skip', W / 2, 516, 12, 'rgba(255,240,192,.6)');
+  } else if (padOn()) padText('{bottom} to skip', W / 2, 516, 12, 'rgba(255,240,192,.6)');
+  else text(isTouch ? 'Tap to skip' : 'SPACE / tap to skip', W / 2, 516, 12, 'rgba(255,240,192,.6)');
   drawMute();
 }
 
@@ -772,19 +907,27 @@ function drawTitle() {
   // with bigger letters (a small screen) the rows spread out and the "Grab treasure" line goes: it wouldn't fit.
   // The bottom row ends above the corner links; past the first round of caves it drops the Shift+R hint to stay clear of them.
   const [y0, y1, y2, y3] = big ? [398, 428, 454, 480] : [406, 434, 454, 500];
-  text(`${isTouch ? 'Tap' : 'Press SPACE / tap'} to ${save.level > 0 ? 'continue' : 'start'}`, W / 2, y0, 14, '#fff0c0');
+  const go = save.level > 0 ? 'continue' : 'start';
+  if (padOn()) padText(`Press {bottom} to ${go}`, W / 2, y0, 14, '#fff0c0');
+  else text(`${isTouch ? 'Tap' : pad.seen ? 'Press SPACE / tap' : 'Press SPACE / any button / tap'} to ${go}`, W / 2, y0, 14, '#fff0c0');
   ctx.globalAlpha = 1;
-  if (isTouch) { textIcons('Hold \u25c0 \u25b6 to move', W / 2, y1, 12, '#e8d3a0'); textIcons('\u25b2 to jump, \u25b2 again in the air to flap', W / 2, y2, 12, '#e8d3a0'); }
+  if (padOn()) {
+    padText('Left stick or d-pad to move, {options} to pause', W / 2, y1, 12, '#e8d3a0');
+    padText('{bottom} to jump, again in the air to flap', W / 2, y2, 12, '#e8d3a0');
+    padNote(162);
+  } else if (isTouch) { textIcons('Hold \u25c0 \u25b6 to move', W / 2, y1, 12, '#e8d3a0'); textIcons('\u25b2 to jump, \u25b2 again in the air to flap', W / 2, y2, 12, '#e8d3a0'); }
   else { text('Arrows / WASD to move', W / 2, y1, 12, '#e8d3a0'); text('SPACE / W / Up to jump, again in the air to flap', W / 2, y2, 12, '#e8d3a0'); }
   if (!big) text('Grab treasure, dodge spikes, lava and falling rock. Don\'t fall behind!', W / 2, 476, 12, '#e8d3a0');
   const now = performance.now(), depth = Math.floor(save.level / 4);
-  if (now < resetAsk) text('Press Shift+R again to reset your hoard', W / 2, y3, 12, '#ff9a7a');
+  if (now < resetAsk && padOn()) padText('Press {top} again to reset your hoard', W / 2, y3, 12, '#ff9a7a');
+  else if (now < resetAsk) text('Press Shift+R again to reset your hoard', W / 2, y3, 12, '#ff9a7a');
   else if (now < resetDone) text('Your hoard is reset.', W / 2, y3, 12, '#ff9a7a');
+  else if (save.hoard > 0 && padOn()) padText(`Hoard: ${fmt(save.hoard)} gold   Next: ${CAVES[save.level % 4].name}${depth ? ' (Depth ' + (depth + 1) + ')' : ''}${isTouch || big || depth ? '' : '   ({top} resets)'}`, W / 2, y3, 12, '#c9b98a');
   else if (save.hoard > 0) text(`Hoard: ${fmt(save.hoard)} gold   Next: ${CAVES[save.level % 4].name}${depth ? ' (Depth ' + (depth + 1) + ')' : ''}${isTouch || big || depth ? '' : '   (Shift+R resets)'}`, W / 2, y3, 12, '#c9b98a');
   drawMute();
 }
-function drawIntro() {
-  drawLevel();
+function drawIntro(mute = true) {
+  drawLevel(mute);
   const a = clamp(1.6 - sceneT, 0, 1);
   ctx.fillStyle = `rgba(0,0,0,${0.5 * a + 0.2 * clamp(2.2 - sceneT, 0, 1)})`; ctx.fillRect(0, 0, W, H);
   ctx.globalAlpha = clamp(2.6 - sceneT, 0, 1);
@@ -801,7 +944,7 @@ function drawFail() {
   text('OUCH!', W / 2, 200, 36, '#ff8a6a');
   text('The treasure you gathered tumbles into the lava...', W / 2, 250, 12, '#f6d58a');
   text('Your hoard back home is safe.', W / 2, 278, 12, '#f6d58a');
-  if (sceneT > 0.8) { ctx.globalAlpha = 0.8 + 0.2 * Math.sin(sceneT * 4); text(isTouch ? 'Tap to try again' : 'SPACE / tap to try again', W / 2, 340, 14, '#fff0c0'); ctx.globalAlpha = 1; }
+  if (sceneT > 0.8) { ctx.globalAlpha = 0.8 + 0.2 * Math.sin(sceneT * 4); if (padOn()) padText('{bottom} to try again', W / 2, 340, 14, '#fff0c0'); else text(isTouch ? 'Tap to try again' : 'SPACE / tap to try again', W / 2, 340, 14, '#fff0c0'); ctx.globalAlpha = 1; }
 }
 
 // One fixed 1/120 s step of a cave scene: the game's loop and the solver in design/solutions both use it.
@@ -829,7 +972,9 @@ function logFrame(name) {
 
 let last = performance.now(), acc = 0, shownCave = false;
 function frame(now) {
+  pollPad();
   if (reportOpen() || portrait) { last = now; requestAnimationFrame(frame); return; }   // frozen while the bug report form is open, or the phone is upright
+  if (padPaused) { last = now; drawPause(); requestAnimationFrame(frame); return; }
   let dt = Math.min(0.05, (now - last) / 1000); last = now;
   sceneT += dt;
   const press = anyPressed; anyPressed = false;
@@ -863,6 +1008,7 @@ function frame(now) {
     const show = showReport && (onTitle || (scene === 'fail' && sceneT > 0.8));
     if (reportBtn.hidden === show) { reportBtn.hidden = !show; if (!show && document.activeElement === reportBtn) reportBtn.blur(); }
     reportBtn.classList.toggle('on-fail', scene === 'fail');
+    markReportKey();
   }
   requestAnimationFrame(frame);
 }
@@ -932,6 +1078,7 @@ function reportState() {
       `x ${Math.round(player.x)}/${Math.round(level.endX)} y ${Math.round(player.y)}`, `time ${levelTime.toFixed(1)}s`);
   }
   parts.push(`hoard ${save.hoard}`, `next cave ${save.level + 1}`, muted ? 'muted' : 'sound on');
+  if (pad.connected) parts.push(`controller ${pad.id}`);
   return parts.join(', ');
 }
 
@@ -964,7 +1111,8 @@ window.__game = {
     player: { x: player.x, y: player.y, vx: player.vx, vy: player.vy, onGround: player.onGround, hearts: player.hearts },
     camX, bagValue, hurts: stats.hurts.length, hurtLog: stats.hurts.slice(), endX: level ? level.endX : null,
     hoard: save.hoard, nextLevel: save.level, lair: lair ? lair.phase : null, stage: hoardStage(save.hoard),
-    keys: { ...keys }, portrait, muted }),
+    keys: { ...keys }, portrait, muted,
+    input: lastInput, controller: pad.connected ? pad.id : null, padPaused, pad: { left: pad.left, right: pad.right, jump: pad.jump } }),
   levels: () => CAVES.length,
   // start level n fresh and go straight to play at levelTime 0, so every run starts the same
   goToLevel: n => { startLevel(n); scene = 'play'; sceneT = 2; levelTime = 0; stepCount = 0; acc = 0; jumpPressed = anyPressed = false; return n; },
