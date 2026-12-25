@@ -129,9 +129,18 @@ let jumpPressed = false, anyPressed = false;
 function clearInput() { keys.left = keys.right = keys.jump = false; jumpPressed = anyPressed = false; pad.resync = true; }
 // What the player touched last, so the prompts name its keys or buttons.
 let lastInput = 'keyboard';
-addEventListener('keydown', () => { lastInput = 'keyboard'; }, true);
-addEventListener('pointerdown', e => { lastInput = e.pointerType === 'touch' ? 'touch' : 'keyboard'; }, true);
-const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+addEventListener('keydown', e => { lastInput = 'keyboard'; if (!fromReport(e)) setTouch(false); }, true);
+addEventListener('pointerdown', e => { lastInput = e.pointerType === 'touch' ? 'touch' : 'keyboard'; setTouch(e.pointerType !== 'mouse'); }, true);
+// The touch buttons and words: on a touchscreen, until a key, the mouse or a controller is used; a touch brings them
+// back. A Windows computer starts without them, whatever its browser says about touch. An arcade page that opened the game says what it was picked with in the frame's name.
+const canTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+let isTouch = canTouch && !/Windows NT/.test(navigator.userAgent) && !/^arcade:(gamepad|keyboard|mouse)$/.test(window.name);
+function setTouch(on) {
+  if (!canTouch || on === isTouch) return;
+  isTouch = on; document.body.classList.toggle('touch', on);
+  if (!on) document.querySelectorAll('#touch button').forEach(b => { if (keys[b.dataset.k]) keys[b.dataset.k] = false; });
+  fit();
+}
 const muteBtn = document.getElementById('mute-btn');
 let portrait = false;                      // a touch device held upright: the game waits under "Turn your phone sideways"
 // Shift+R on the title asks first, then wipes the hoard if pressed again within 3 s.
@@ -224,7 +233,7 @@ function pollPad() {
   pad.right = !!held[15] || (live && x > (ranRight ? 0.25 : 0.35));
   pad.jump = !!held[0];
   if (fresh ? held.some(Boolean) : held.some((h, i) => h && !was[i]) || (pad.left && !ranLeft) || (pad.right && !ranRight)) {
-    lastInput = 'gamepad';
+    lastInput = 'gamepad'; setTouch(false);
     // Browsers allow sound only after a key or a click; not all count a controller's buttons.
     if (navigator.userActivation?.hasBeenActive) { initAudio(); if (actx && actx.state === 'suspended' && !portrait) actx.resume(); }
   }
